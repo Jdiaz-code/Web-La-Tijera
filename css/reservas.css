@@ -57,6 +57,7 @@
 /* Horas */
 .rv__fecha{margin:-.4rem 0 1rem;color:var(--salvia-texto)}
 .rv__fecha::first-letter{text-transform:uppercase}
+.rv__ayuda{margin:-.6rem 0 1rem;font-size:.85rem;line-height:1.45;color:var(--salvia-texto)}
 .rv__horas{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
 .rv__hora{
   min-height:2.75rem;border:1px solid rgba(46,38,34,.22);border-radius:2px;background:var(--blanco);

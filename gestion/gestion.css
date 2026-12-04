@@ -176,3 +176,12 @@ input:focus,select:focus{outline:none;border-color:var(--arcilla);box-shadow:0 0
 .estado--cambiada{background:#C9B79F;color:var(--tinta)}
 .estado--rechazada,.estado--cancelada{background:var(--arena);color:var(--tinta)}
 .estado--propuesta{background:var(--arcilla);color:var(--blanco)}
+
+/* Días completos y avisos */
+.dia.is-lleno{background:repeating-linear-gradient(135deg,var(--arena) 0 5px,var(--blanco) 5px 10px)}
+.dia.is-lleno.is-on{background:var(--cafe)}
+.completo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin:-.4rem 0 1rem;padding:.6rem .8rem;
+  border:1px dashed rgba(46,38,34,.25);border-radius:2px;font-size:.9rem}
+.completo--on{background:var(--arena);border-style:solid;border-color:var(--arena)}
+.t__aviso{margin-top:.5rem !important;padding:.4rem .6rem;font-size:.85rem;color:var(--arcilla-osc);background:#F6E9E2;border-left:2px solid var(--arcilla)}
+.ley-lleno{display:inline-block;width:.8rem;height:.8rem;background:repeating-linear-gradient(135deg,var(--arena) 0 3px,var(--blanco) 3px 6px);border:1px solid rgba(46,38,34,.2)}

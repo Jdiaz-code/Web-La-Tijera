@@ -98,10 +98,17 @@
       { id: id(), servicio: "Corte", minutos: 45, fecha: iso(new Date(Date.now() - 3 * 864e5)), hora: "10:30:00", nombre: "Ana López", telefono: "644556677", nota: null, estado: "confirmada", origen: "web" }
     ].map((r, i) => ({ creada: new Date(Date.now() - (i + 1) * 7 * 36e5).toISOString(), ...r }));
   })();
+  const demoCompletos = [];
   async function apiDemo(ruta, o) {
     const m = (o.method || "GET").toUpperCase();
     const idq = (ruta.match(/id=eq\.([^&]+)/) || [])[1];
     if (ruta.startsWith("gestoras")) return [{ user_id: "demo" }];
+    if (ruta.startsWith("dias_completos")) {
+      if (m === "GET") return demoCompletos.map(fecha => ({ fecha }));
+      const f = m === "POST" ? JSON.parse(o.body).fecha : decodeURIComponent((ruta.match(/fecha=eq\.([^&]+)/) || [])[1]);
+      if (m === "POST") demoCompletos.push(f); else demoCompletos.splice(demoCompletos.indexOf(f), 1);
+      return [];
+    }
     if (m === "GET") return demoDb.slice().sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
     if (m === "PATCH") { const r = demoDb.find(x => x.id === decodeURIComponent(idq)); Object.assign(r, JSON.parse(o.body)); return [r]; }
     if (m === "DELETE") { const i = demoDb.findIndex(x => x.id === decodeURIComponent(idq)); demoDb.splice(i, 1); return []; }
@@ -123,6 +130,7 @@
 
   /* ---------- Datos ---------- */
   let citas = [];
+  let completos = new Set(); // días marcados como completos
   let diaSel = hoy();
   let mesAg = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
   const irAMes = f => { const d = deIso(f); mesAg = new Date(d.getFullYear(), d.getMonth(), 1); };
@@ -132,6 +140,8 @@
     const desde = iso(new Date(Date.now() - 365 * 86400000)); // un año de historial
     try {
       citas = await api(`solicitudes?select=*&fecha=gte.${desde}&order=fecha.asc,hora.asc`, { method: "GET", headers: { Prefer: "" } });
+      try { completos = new Set((await api(`dias_completos?select=fecha&fecha=gte.${hoy()}`, { method: "GET", headers: { Prefer: "" } })).map(d => d.fecha)); }
+      catch (e) { if (e.message === "sin-sesion") throw e; } // si aún no se ha ejecutado actualizar-1.sql, sigue sin días completos
       pintar();
     } catch (e) {
       if (e.message === "sin-sesion") return mostrarLogin();
@@ -150,6 +160,17 @@
     const tel = s.telefono ? `<a href="tel:${esc(telWa(s.telefono).replace(/^34/, ""))}">${esc(s.telefono)}</a>` : "";
     const nota = s.nota ? `<p class="t__nota">${esc(s.nota)}</p>` : "";
     const cuando = contexto === "agenda" ? "" : `<p class="t__fecha">${esc(fechaLarga(s.fecha))}</p>`;
+    let aviso = "";
+    if (s.estado === "pendiente" && !esPropuesta(s)) {
+      const ini = aMin(hhmm(s.hora)), fin = ini + s.minutos;
+      const choca = citas.filter(c => c.id !== s.id && c.fecha === s.fecha && ["pendiente", "confirmada", "bloqueo"].includes(c.estado)
+        && aMin(hhmm(c.hora)) < fin && aMin(hhmm(c.hora)) + c.minutos > ini);
+      const conf = choca.filter(c => c.estado !== "pendiente").length, pend = choca.length - conf;
+      if (completos.has(s.fecha)) aviso = "Marcaste este día como completo.";
+      else if (conf) aviso = "Ya tienes algo apuntado en la app a esa hora.";
+      else if (pend) aviso = `Hay ${pend === 1 ? "otra solicitud" : pend + " solicitudes más"} para esa misma hora.`;
+    }
+    const avisoHtml = aviso ? `<p class="t__aviso">${esc(aviso)}</p>` : "";
     let acciones = "";
     if (esPropuesta(s)) {
       acciones = `<div class="t__acc"><button class="btn btn--sm" data-acc="confirmada" data-id="${s.id}">Ha dicho que sí</button><button class="btn btn--line btn--sm" data-acc="nodice" data-id="${s.id}">Ha dicho que no</button></div>`;
@@ -172,6 +193,7 @@
         <p class="t__serv">${esc(s.servicio)}${esPropuesta(s) ? " · esperando su respuesta" : s.origen === "salon" ? " · apuntada en el salón" : ""}</p>
         ${tel ? `<p class="t__tel">${tel}</p>` : ""}
         ${nota}
+        ${avisoHtml}
         ${acciones}
         <div class="t__wa" hidden></div>
       </div></article>`;
@@ -201,7 +223,8 @@
       const n = deldia.filter(c => c.estado === "confirmada").length;
       const p = deldia.some(c => c.estado === "pendiente");
       const cerrado = !HORARIO[deIso(f).getDay()];
-      const cls = ["dia", f === diaSel && "is-on", f === hoy() && "is-hoy", cerrado && "is-cerrado", f < hoy() && "is-pasado"].filter(Boolean).join(" ");
+      const lleno = completos.has(f);
+      const cls = ["dia", f === diaSel && "is-on", f === hoy() && "is-hoy", cerrado && "is-cerrado", f < hoy() && "is-pasado", lleno && "is-lleno"].filter(Boolean).join(" ");
       celdas += `<button type="button" class="${cls}" data-fecha="${f}" aria-pressed="${f === diaSel}" aria-label="${fechaLarga(f)}${n ? `, ${n} citas` : ""}${p ? ", con solicitudes pendientes" : ""}">
         <strong>${dd}</strong><i>${n || ""}${p ? '<b class="dia__p" aria-hidden="true"></b>' : ""}</i></button>`;
     }
@@ -210,9 +233,33 @@
     const conf = delDia.filter(c => c.estado === "confirmada").length;
     $("#ag-sub").textContent = `${fechaLarga(diaSel)}${conf ? ` · ${conf} ${conf === 1 ? "cita" : "citas"}` : ""}`;
     $("#ag-sub").style.textTransform = "none";
+    const cerradoSel = !HORARIO[deIso(diaSel).getDay()];
+    $("#ag-completo").innerHTML = cerradoSel || diaSel < hoy() ? "" : completos.has(diaSel)
+      ? `<p class="completo completo--on"><span><strong>Día completo.</strong> La web no ofrece este día.</span><button type="button" class="btn btn--line btn--sm" data-completo="quitar">Abrir de nuevo</button></p>`
+      : `<p class="completo"><span>¿Ya no te cabe nadie este día?</span><button type="button" class="btn btn--line btn--sm" data-completo="poner">Marcar día completo</button></p>`;
     $("#ag-lista").innerHTML = delDia.length ? delDia.map(s => tarjeta(s, "agenda")).join("") : `<p class="vacio">Nada apuntado este día.</p>`;
     pintarHistorial();
   }
+
+  $("#ag-completo").addEventListener("click", async e => {
+    const b = e.target.closest("[data-completo]"); if (!b) return;
+    b.disabled = true;
+    const f = diaSel;
+    try {
+      if (b.dataset.completo === "poner") {
+        await api("dias_completos", { method: "POST", body: JSON.stringify({ fecha: f }), headers: { Prefer: "return=minimal" } });
+        completos.add(f); toast("Día marcado como completo");
+      } else {
+        await api(`dias_completos?fecha=eq.${f}`, { method: "DELETE", headers: { Prefer: "return=minimal" } });
+        completos.delete(f); toast("Día abierto otra vez");
+      }
+      pintar();
+    } catch (ex) {
+      if (ex.message === "sin-sesion") return mostrarLogin();
+      b.disabled = false;
+      toast(/dias_completos|relation|schema/i.test(ex.message) ? "Falta ejecutar actualizar-1.sql en Supabase." : "No se ha podido guardar. Prueba otra vez.");
+    }
+  });
 
   /* ---------- Acciones ---------- */
   document.addEventListener("click", async e => {

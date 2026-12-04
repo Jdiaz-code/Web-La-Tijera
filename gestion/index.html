@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="gestion.css?v=5">
+<link rel="stylesheet" href="gestion.css?v=6">
 </head>
 <body>
 
@@ -62,10 +62,12 @@
     <div class="cal__pie">
       <span class="cal__ley"><i class="ley-n">2</i> citas confirmadas</span>
       <span class="cal__ley"><b class="dia__p"></b> solicitud pendiente</span>
+      <span class="cal__ley"><b class="ley-lleno"></b> día completo</span>
       <button type="button" class="btn btn--quiet btn--sm" id="hoy-btn">Ir a hoy</button>
     </div>
   </div>
   <p class="sub" id="ag-sub"></p>
+  <div id="ag-completo"></div>
   <div id="ag-lista" class="lista"></div>
 </main>
 
@@ -164,6 +166,6 @@
 
 <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
-<script src="gestion.js?v=5"></script>
+<script src="gestion.js?v=6"></script>
 </body>
 </html>

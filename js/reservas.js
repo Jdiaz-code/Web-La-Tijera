@@ -79,7 +79,7 @@
     });
     if (!r.ok) {
       const t = await r.text();
-      throw new Error(t.includes("ocupad") ? "ocupada" : t.includes("Demasiadas") ? "demasiadas" : "error");
+      throw new Error(t.includes("ocupad") ? "ocupada" : t.includes("completo") ? "completo" : t.includes("Demasiadas") ? "demasiadas" : "error");
     }
   }
 
@@ -155,8 +155,9 @@
       </fieldset>
 
       <fieldset class="rv__step" data-paso="hora" hidden>
-        <legend class="rv__title">Elige la hora</legend>
+        <legend class="rv__title">¿A qué hora te viene mejor?</legend>
         <p class="rv__fecha"></p>
+        <p class="rv__ayuda">María lo mira en su agenda y te confirma esa hora o te propone otra cercana.</p>
         <div class="rv__horas" role="group" aria-label="Horas"></div>
       </fieldset>
 
@@ -178,7 +179,7 @@
         </label>
         <p class="rv__error" role="alert" hidden></p>
         <button type="submit" class="rv__send">Enviar solicitud</button>
-        <p class="rv__nota">Es una solicitud: la cita queda reservada cuando te la confirmemos.</p>
+        <p class="rv__nota">Es una solicitud: la cita queda reservada cuando María te la confirme por WhatsApp.</p>
       </fieldset>
     </form>
     <div class="rv__ok" hidden tabindex="-1"></div>`;
@@ -300,8 +301,8 @@
       const ok = $(".rv__ok");
       ok.innerHTML = `
         <p class="rv__ok-title">Solicitud enviada</p>
-        <p>Gracias, ${esc(nombre.split(" ")[0])}. Te hemos apuntado para el <strong>${esc(fechaLarga(estado.fecha))} a las ${estado.hora}</strong>.</p>
-        <p>En cuanto la veamos te escribimos por WhatsApp para confirmártela.</p>
+        <p>Gracias, ${esc(nombre.split(" ")[0])}. Nos ha llegado tu solicitud para el <strong>${esc(fechaLarga(estado.fecha))} a las ${estado.hora}</strong>.</p>
+        <p>María la mira en su agenda y te escribe por WhatsApp para confirmártela o proponerte otra hora.</p>
         <button type="button" class="rv__again">Pedir otra cita</button>`;
       ok.hidden = false; ok.focus();
       ok.querySelector(".rv__again").addEventListener("click", () => {
@@ -316,11 +317,13 @@
       btn.disabled = false; btn.textContent = "Enviar solicitud";
       err.textContent = ex.message === "ocupada"
         ? "Vaya, alguien acaba de pedir esa hora. Elige otra, por favor."
+        : ex.message === "completo"
+        ? "Ese día se acaba de llenar. Elige otro, por favor."
         : ex.message === "demasiadas"
         ? "Ya tienes varias solicitudes pendientes. Espera a que te contestemos o escríbenos por WhatsApp."
         : "No se ha podido enviar. Prueba otra vez o escríbenos por WhatsApp.";
       err.hidden = false;
-      if (ex.message === "ocupada") { await pintarMes(); pintarHoras(); }
+      if (ex.message === "ocupada" || ex.message === "completo") { await pintarMes(); if (ex.message === "ocupada") pintarHoras(); }
     }
   });
 })();
