@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=15">
+<link rel="stylesheet" href="css/styles.css?v=16">
 <link rel="stylesheet" href="css/reservas.css?v=12">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HairSalon","name":"BioPeluquería La Tijera","address":{"@type":"PostalAddress","addressLocality":"Málaga","addressRegion":"Andalucía","addressCountry":"ES","streetAddress":"Calle Arganda, 70","postalCode":"29002"},"telephone":"+34952318826","areaServed":"Huelin, Málaga","image":"img/hero.webp","description":"Peluquería natural en Huelin, Málaga: color con barros y óleos vegetales, corte, rizos, tratamientos y recogidos."}
@@ -197,7 +197,10 @@
       <h2>Tu rutina,<br><em>también en casa</em></h2>
       <p>En el salón tenemos la cosmética natural con la que trabajamos: champús, acondicionadores, sérums y aceites. Te ayudamos a elegir lo que tu pelo necesita, sin llenarte el baño de botes.</p>
       <div class="sda">
-        <img src="img/secretos-del-agua.webp" width="341" height="456" alt="Logotipo de Secretos del Agua sobre ramas y hojas" loading="lazy">
+        <div class="sda__video">
+          <video class="js-sda-video" src="video/secretos-del-agua.mp4" poster="img/secretos-del-agua-poster.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Vídeo de Secretos del Agua: productos para el cabello"></video>
+          <button type="button" class="sda__sound js-sda-sound" aria-pressed="false">Activar sonido</button>
+        </div>
         <p>Trabajamos con <strong>Secretos del Agua</strong>, cosmética capilar natural. Sus productos son los que usamos en cada servicio y los que te recomendamos para casa.</p>
       </div>
     </div>
@@ -454,7 +457,7 @@
   </a>
 </div>
 
-<script src="js/main.js?v=12"></script>
+<script src="js/main.js?v=13"></script>
 <script src="js/reservas.js?v=12"></script>
 </body>
 </html>

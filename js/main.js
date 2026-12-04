@@ -85,3 +85,20 @@ chips.forEach(ch => ch.addEventListener("click", () => {
   document.querySelectorAll(".prod").forEach(p => { p.hidden = f !== "todos" && p.dataset.need !== f; });
   const list = document.querySelector(".prods"); if (list) list.scrollLeft = 0;
 }));
+
+// Vídeo de Secretos del Agua: se carga y reproduce solo cuando se ve, sin sonido hasta que se pulse
+(() => {
+  const v = document.querySelector(".js-sda-video");
+  const btn = document.querySelector(".js-sda-sound");
+  if (!v) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+  }), { threshold: .4 });
+  io.observe(v);
+  if (btn) btn.addEventListener("click", () => {
+    v.muted = !v.muted;
+    if (!v.muted) v.play().catch(() => {});
+    btn.textContent = v.muted ? "Activar sonido" : "Quitar sonido";
+    btn.setAttribute("aria-pressed", String(!v.muted));
+  });
+})();
