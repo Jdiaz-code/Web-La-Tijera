@@ -1,0 +1,100 @@
+/* =========================================================
+   Calendario para pedir cita (js/reservas.js)
+   Primero móvil. Panel claro sobre la sección de color arcilla.
+   ========================================================= */
+.cita__box.rv{
+  border:0;padding:1.75rem 1.25rem 2rem;text-align:left;
+  background:var(--lino);color:var(--tinta);border-radius:2px;max-width:32rem
+}
+.rv__demo{
+  margin:0 0 1.25rem;padding:.6rem .8rem;font-size:.85rem;line-height:1.45;
+  background:var(--arena);color:var(--tinta);border-left:2px solid var(--salvia-texto)
+}
+.rv__form{margin:0}
+.rv__step{border:0;margin:0;padding:0;min-width:0;scroll-margin-top:5rem}
+.rv__step + .rv__step{margin-top:2rem;padding-top:1.75rem;border-top:1px dashed rgba(46,38,34,.25)}
+.rv__step[hidden]{display:none}
+.rv__title + *{clear:both}
+.rv__title{
+  float:left;width:100%;padding:0;margin:0 0 1rem;font-family:var(--serif);font-weight:400;
+  font-size:1.65rem;line-height:1.1;color:var(--arcilla)
+}
+
+/* Servicios */
+.rv__services{display:grid;gap:.5rem}
+.rv__service{
+  position:relative;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.15rem 1rem;
+  padding:.8rem .9rem;border:1px solid rgba(46,38,34,.22);border-radius:2px;cursor:pointer;
+  transition:border-color .2s var(--ease),background-color .2s var(--ease)
+}
+.rv__service input{position:absolute;opacity:0;pointer-events:none}
+.rv__service-name{font-weight:400}
+.rv__service-time{font-size:.85rem;color:var(--salvia-texto)}
+.rv__service:has(input:checked){border-color:var(--arcilla);background:var(--blanco);box-shadow:inset 3px 0 0 var(--arcilla)}
+.rv__service:has(input:focus-visible){outline:2px solid var(--arcilla);outline-offset:2px}
+
+/* Calendario */
+.rv__cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.rv__mes{margin:0;font-family:var(--serif);font-size:1.35rem;text-transform:capitalize}
+.rv__nav{
+  width:2.75rem;height:2.75rem;border:1px solid rgba(46,38,34,.22);border-radius:2px;background:transparent;
+  font-size:1.5rem;line-height:1;color:var(--tinta);cursor:pointer
+}
+.rv__nav:disabled{opacity:.25;cursor:default}
+.rv__dow,.rv__grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;text-align:center}
+.rv__dow{font-size:.75rem;letter-spacing:.12em;color:var(--salvia-texto);margin-bottom:.35rem}
+.rv__grid{min-height:15rem;transition:opacity .2s}
+.rv__grid.is-loading{opacity:.4}
+.rv__day{
+  aspect-ratio:1;width:100%;min-width:0;border:1px solid rgba(46,38,34,.22);border-radius:2px;background:var(--blanco);
+  font:inherit;font-weight:400;color:var(--tinta);cursor:pointer;padding:0
+}
+.rv__day:disabled{background:transparent;border-color:transparent;color:rgba(46,38,34,.32);cursor:default;font-weight:300}
+.rv__day.is-hoy{text-decoration:underline;text-underline-offset:3px}
+.rv__day.is-sel{background:var(--arcilla);border-color:var(--arcilla);color:var(--blanco)}
+.rv__fallo{grid-column:1/-1;font-size:.9rem}
+
+/* Horas */
+.rv__fecha{margin:-.4rem 0 1rem;color:var(--salvia-texto)}
+.rv__fecha::first-letter{text-transform:uppercase}
+.rv__horas{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+.rv__hora{
+  min-height:2.75rem;border:1px solid rgba(46,38,34,.22);border-radius:2px;background:var(--blanco);
+  font:inherit;font-weight:400;color:var(--tinta);cursor:pointer
+}
+.rv__hora:disabled{background:transparent;color:rgba(46,38,34,.35);text-decoration:line-through;cursor:default}
+.rv__hora.is-sel{background:var(--arcilla);border-color:var(--arcilla);color:var(--blanco)}
+.rv__day:focus-visible,.rv__hora:focus-visible,.rv__nav:focus-visible,.rv__send:focus-visible,.rv__again:focus-visible{outline:2px solid var(--arcilla);outline-offset:2px}
+
+/* Datos */
+.rv__resumen{margin:-.4rem 0 1.2rem;padding:.7rem .9rem;background:var(--arena);line-height:1.5}
+.rv__resumen::first-letter{text-transform:uppercase}
+.rv__field{display:block;margin-bottom:1rem;font-size:.9rem}
+.rv__opt{color:var(--salvia-texto)}
+.rv__field input,.rv__field textarea{
+  display:block;width:100%;margin-top:.3rem;padding:.7rem .8rem;font:inherit;font-size:16px;font-weight:300;
+  color:var(--tinta);background:var(--blanco);border:1px solid rgba(46,38,34,.3);border-radius:2px
+}
+.rv__field input:focus,.rv__field textarea:focus{outline:none;border-color:var(--arcilla);box-shadow:0 0 0 1px var(--arcilla)}
+.rv__check{display:flex;gap:.6rem;align-items:flex-start;font-size:.85rem;line-height:1.45;margin:.4rem 0 1.2rem}
+.rv__check input{margin-top:.2rem;width:1.1rem;height:1.1rem;accent-color:var(--arcilla);flex:none}
+.rv__error{margin:0 0 1rem;color:var(--arcilla-osc);font-weight:400;font-size:.9rem}
+.rv__send,.rv__again{
+  display:block;width:100%;min-height:3.1rem;border:1px solid var(--arcilla);border-radius:2px;
+  background:var(--arcilla);color:var(--blanco);font:inherit;font-weight:400;letter-spacing:.08em;
+  text-transform:uppercase;font-size:.85rem;cursor:pointer
+}
+.rv__send:disabled{opacity:.6;cursor:wait}
+.rv__nota{margin:.8rem 0 0;font-size:.8rem;color:var(--salvia-texto);text-align:center}
+
+/* Confirmación */
+.rv__ok{text-align:center;outline:none}
+.rv__ok-title{font-family:var(--serif);font-size:2rem;color:var(--arcilla);margin:0 0 .6rem}
+.rv__ok p{margin:0 0 .8rem}
+.rv__again{margin-top:1.4rem;background:transparent;color:var(--arcilla)}
+
+@media (min-width:768px){
+  .cita__box.rv{padding:2.5rem 2.5rem 2.75rem}
+  .rv__services{grid-template-columns:1fr 1fr}
+  .rv__horas{grid-template-columns:repeat(4,1fr)}
+}

@@ -1,0 +1,75 @@
+/* =========================================================
+   BioPeluquería La Tijera — comportamiento
+   Cambia aquí los datos de contacto y se actualizan en toda la web.
+   ========================================================= */
+const DATOS = {
+  whatsapp: "34000000000",          // [PENDIENTE] número con prefijo 34, sin espacios ni +
+  mensajeWhatsapp: "¡Hola! Me gustaría pedir cita en La Tijera.",
+  instagram: "https://www.instagram.com/", // [PENDIENTE] enlace a su perfil
+  facebook: "https://www.facebook.com/",   // [PENDIENTE] enlace a su página
+  mapaEmbed: "https://www.google.com/maps?q=Huelin,+M%C3%A1laga&output=embed", // [PENDIENTE] cambiar por la dirección exacta
+  maps: "https://www.google.com/maps/search/?api=1&query=Huelin+M%C3%A1laga" // [PENDIENTE] enlace a su ficha
+};
+
+const waLink = `https://wa.me/${DATOS.whatsapp}?text=${encodeURIComponent(DATOS.mensajeWhatsapp)}`;
+document.querySelectorAll(".js-wa").forEach(a => { a.href = waLink; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll(".js-insta").forEach(a => { a.href = DATOS.instagram; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll(".js-fb").forEach(a => { a.href = DATOS.facebook; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll(".js-maps").forEach(a => { a.href = DATOS.maps; a.target = "_blank"; a.rel = "noopener"; });
+const y = document.getElementById("year");
+if (y) y.textContent = new Date().getFullYear();
+
+/* Cabecera: se vuelve sólida al bajar */
+const header = document.getElementById("top");
+const onScroll = () => header && !document.body.classList.contains("page-legal") && header.classList.toggle("is-solid", window.scrollY > window.innerHeight * 0.6);
+onScroll();
+window.addEventListener("scroll", onScroll, { passive: true });
+
+/* Menú móvil */
+const btn = document.querySelector(".menu-btn");
+const menu = document.getElementById("menu");
+if (btn && menu) {
+const setMenu = open => {
+  btn.setAttribute("aria-expanded", open);
+  btn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  menu.hidden = !open;
+  header.classList.toggle("menu-open", open);
+  document.body.style.overflow = open ? "hidden" : "";
+};
+btn.addEventListener("click", () => setMenu(menu.hidden));
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) setMenu(false); });
+}
+
+/* Aparición suave al hacer scroll */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* Puntos del carrusel "Lo que nos distingue" */
+const track = document.querySelector(".distinct__track");
+const dots = document.querySelectorAll(".dots span");
+if (track) {
+  track.addEventListener("scroll", () => {
+    const panels = [...track.children];
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let idx = 0, best = Infinity;
+    panels.forEach((p, i) => {
+      const d = Math.abs(p.offsetLeft + p.offsetWidth / 2 - mid);
+      if (d < best) { best = d; idx = i; }
+    });
+    dots.forEach((d, i) => d.classList.toggle("on", i === idx));
+  }, { passive: true });
+}
+
+/* Mapa: solo se carga si la persona lo pide (así no hay cookies de Google sin avisar) */
+const loadMap = document.querySelector(".js-loadmap");
+if (loadMap) loadMap.addEventListener("click", () => {
+  const f = document.createElement("iframe");
+  f.title = "Mapa de La Tijera en Huelin, Málaga";
+  f.src = DATOS.mapaEmbed;
+  f.loading = "lazy";
+  f.referrerPolicy = "no-referrer-when-downgrade";
+  document.getElementById("map").replaceWith(f);
+});
