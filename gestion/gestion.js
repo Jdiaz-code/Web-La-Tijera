@@ -13,8 +13,8 @@
   };
   const NEGOCIO = "La Tijera";
   const FIRMA = "María, de La Tijera";
-  // [PENDIENTE] mismo horario que en js/reservas.js (0 = domingo). null = cerrado.
-  const HORARIO = { 0: null, 1: ["10:00", "15:00"], 2: ["10:00", "15:00"], 3: ["10:00", "15:00"], 4: ["10:00", "15:00"], 5: ["10:00", "18:30"], 6: null };
+  // Cerrado domingo y lunes. [PENDIENTE] horas reales; mismo horario que en js/reservas.js (0 = domingo).
+  const HORARIO = { 0: null, 1: null, 2: ["10:00", "15:00"], 3: ["10:00", "15:00"], 4: ["10:00", "15:00"], 5: ["10:00", "18:30"], 6: ["10:00", "14:00"] };
   const PASO_MIN = 30;
   // [PENDIENTE] mismos servicios que en js/reservas.js
   const SERVICIOS = [

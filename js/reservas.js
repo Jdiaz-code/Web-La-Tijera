@@ -26,16 +26,16 @@
     { id: "otro",        nombre: "No lo tengo claro, asesórame",  min: 30 }
   ];
 
-  // [PENDIENTE] horario real. 0 = domingo, 1 = lunes ... 6 = sábado. null = cerrado.
-  // Provisional: el horario que publicaron en agosto.
+  // Cerrado domingo y lunes (confirmado). [PENDIENTE] horas reales de martes a sábado.
+  // 0 = domingo, 1 = lunes ... 6 = sábado. null = cerrado.
   const HORARIO = {
     0: null,
-    1: ["10:00", "15:00"],
+    1: null,
     2: ["10:00", "15:00"],
     3: ["10:00", "15:00"],
     4: ["10:00", "15:00"],
     5: ["10:00", "18:30"],
-    6: null
+    6: ["10:00", "14:00"]
   };
   // [PENDIENTE] confirmar festivos locales y vacaciones. Formato "AAAA-MM-DD".
   const CERRADO = ["2026-12-08", "2026-12-25", "2027-01-01", "2027-01-06"];
