@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=6">
-<link rel="stylesheet" href="css/reservas.css?v=6">
+<link rel="stylesheet" href="css/styles.css?v=7">
+<link rel="stylesheet" href="css/reservas.css?v=7">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HairSalon","name":"BioPeluquería La Tijera","address":{"@type":"PostalAddress","addressLocality":"Málaga","addressRegion":"Andalucía","addressCountry":"ES","streetAddress":"Calle Arganda, 70","postalCode":"29002"},"telephone":"+34952318826","areaServed":"Huelin, Málaga","image":"img/hero.webp","description":"Peluquería natural en Huelin, Málaga: color con barros y óleos vegetales, corte, rizos, tratamientos y recogidos."}
 </script>
@@ -66,7 +66,7 @@
 <!-- 1. Portada -->
 <section class="hero" id="inicio">
   <picture>
-    <source media="(max-width: 699px)" srcset="img/hero-movil.webp?v=6" width="787" height="791">
+    <source media="(max-width: 699px)" srcset="img/hero-movil.webp?v=7" width="787" height="791">
     <img src="img/hero.webp" width="1400" height="1399" alt="BioPeluquería La Tijera: retrato en blanco y negro de una mujer con el pelo rizado" class="hero__img" fetchpriority="high">
   </picture>
   <div class="hero__veil"></div>
@@ -210,6 +210,7 @@
     <p class="prods__title">¿Qué le pasa a tu pelo?</p>
     <div class="chips" role="group" aria-label="Filtrar productos por necesidad"><button type="button" class="chip is-on" data-f="todos" aria-pressed="true">Todos</button><button type="button" class="chip" data-f="seco" aria-pressed="false">Pelo seco</button><button type="button" class="chip" data-f="fino" aria-pressed="false">Pelo fino</button><button type="button" class="chip" data-f="graso" aria-pressed="false">Graso</button><button type="button" class="chip" data-f="caida" aria-pressed="false">Caída</button><button type="button" class="chip" data-f="sensible" aria-pressed="false">Sensible</button><button type="button" class="chip" data-f="rizos" aria-pressed="false">Rizos</button><button type="button" class="chip" data-f="danado" aria-pressed="false">Teñido o dañado</button></div>
     <p class="prods__hint">Desliza para ver más</p>
+    <p class="prods__note"><span class="pending">[PENDIENTE] Precios de referencia de la web de la marca. Confirmar los del salón.</span></p>
   </div>
   <ul class="prods" tabindex="0" role="region" aria-label="Productos del salón">
       <li class="prod" data-need="seco">
@@ -217,105 +218,105 @@
         <p class="prod__cat">Champú</p>
         <h3 class="prod__name">Champú Nutriente</h3>
         <p class="prod__desc">Limpia sin resecar el pelo seco o castigado.</p>
-        <p class="prod__price"><span class="pending">[—] €</span></p>
+        <p class="prod__price">16,80 €</p>
       </li>
       <li class="prod" data-need="seco">
         <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote1"/></svg></div>
         <p class="prod__cat">Acondicionador</p>
         <h3 class="prod__name">Agua de Lluvia</h3>
         <p class="prod__desc">Hidrata y deja el pelo suave y fácil de peinar.</p>
-        <p class="prod__price"><span class="pending">[—] €</span></p>
+        <p class="prod__price">22,80 €</p>
       </li>
       <li class="prod" data-need="fino">
         <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote1"/></svg></div>
         <p class="prod__cat">Acondicionador</p>
         <h3 class="prod__name">Agua de Tierra</h3>
         <p class="prod__desc">Cuida sin apelmazar. Ideal si te falta volumen.</p>
-        <p class="prod__price"><span class="pending">[—] €</span></p>
+        <p class="prod__price">22,80 €</p>
       </li>
       <li class="prod" data-need="graso">
         <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote0"/></svg></div>
         <p class="prod__cat">Champú</p>
         <h3 class="prod__name">Champú Purificante</h3>
         <p class="prod__desc">Equilibra la raíz grasa para que aguante más días limpia.</p>
-        <p class="prod__price"><span class="pending">[—] €</span></p>
+        <p class="prod__price">16,80 €</p>
       </li>
       <li class="prod" data-need="graso">
         <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote2"/></svg></div>
         <p class="prod__cat">Antes del champú</p>
         <h3 class="prod__name">Gel Pre-Lavado Purificante</h3>
         <p class="prod__desc">Limpieza a fondo del cuero cabelludo, una vez a la semana.</p>
-        <p class="prod__price"><span class="pending">[—] €</span></p>
+        <p class="prod__price">18,80 €</p>
       </li>
       <li class="prod" data-need="caida">
         <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote0"/></svg></div>
         <p class="prod__cat">Champú</p>
         <h3 class="prod__name">Champú Fuerza</h3>
         <p class="prod__desc">Para el pelo que se cae o se nota más débil.</p>
-        <p class="prod__price"><span class="pending">[—] €</span></p>
+        <p class="prod__price">16,80 €</p>
       </li>
       <li class="prod" data-need="caida">
         <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote1"/></svg></div>
         <p class="prod__cat">Acondicionador</p>
         <h3 class="prod__name">Restaurador Fuerza</h3>
         <p class="prod__desc">Acompaña al champú para fortalecer desde la raíz.</p>
-        <p class="prod__price"><span class="pending">[—] €</span></p>
+        <p class="prod__price">25,80 €</p>
       </li>
       <li class="prod" data-need="sensible">
         <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote0"/></svg></div>
         <p class="prod__cat">Champú</p>
         <h3 class="prod__name">Champú Sensitivo</h3>
         <p class="prod__desc">Suave para el cuero cabelludo que pica o se irrita.</p>
-        <p class="prod__price"><span class="pending">[—] €</span></p>
+        <p class="prod__price">16,80 €</p>
       </li>
       <li class="prod" data-need="sensible">
         <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote2"/></svg></div>
         <p class="prod__cat">Sérum</p>
         <h3 class="prod__name">Agua de Musgo Capilar</h3>
         <p class="prod__desc">Calma el cuero cabelludo sensible entre lavados.</p>
-        <p class="prod__price"><span class="pending">[—] €</span></p>
+        <p class="prod__price">58,80 €</p>
       </li>
       <li class="prod" data-need="rizos">
         <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote2"/></svg></div>
         <p class="prod__cat">Sin aclarado</p>
         <h3 class="prod__name">Pro Leave In Curly</h3>
         <p class="prod__desc">Hidrata y prepara el rizo antes de definirlo.</p>
-        <p class="prod__price"><span class="pending">[—] €</span></p>
+        <p class="prod__price">28,80 €</p>
       </li>
       <li class="prod" data-need="rizos">
         <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote1"/></svg></div>
         <p class="prod__cat">Gel fijador</p>
         <h3 class="prod__name">Biofijador Medio</h3>
         <p class="prod__desc">Define el rizo con un acabado natural, sin acartonar.</p>
-        <p class="prod__price"><span class="pending">[—] €</span></p>
+        <p class="prod__price">22,80 €</p>
       </li>
       <li class="prod" data-need="danado">
         <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote1"/></svg></div>
         <p class="prod__cat">Acondicionador</p>
         <h3 class="prod__name">Restaurador Biolaminar</h3>
         <p class="prod__desc">Repara el pelo teñido o dañado.</p>
-        <p class="prod__price"><span class="pending">[—] €</span></p>
+        <p class="prod__price">22,80 €</p>
       </li>
       <li class="prod" data-need="danado">
         <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote2"/></svg></div>
         <p class="prod__cat">Sérum</p>
         <h3 class="prod__name">Sérum Longevity Biolaminar</h3>
         <p class="prod__desc">Controla el encrespamiento y aporta brillo.</p>
-        <p class="prod__price"><span class="pending">[—] €</span></p>
+        <p class="prod__price">26,80 €</p>
       </li>
       <li class="prod" data-need="danado">
         <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote2"/></svg></div>
         <p class="prod__cat">Protector de calor</p>
         <h3 class="prod__name">Sellador Biolaminar</h3>
         <p class="prod__desc">Antes del secador o la plancha.</p>
-        <p class="prod__price"><span class="pending">[—] €</span></p>
+        <p class="prod__price">30,80 €</p>
       </li>
       <li class="prod" data-need="seco">
         <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote2"/></svg></div>
         <p class="prod__cat">Aceite</p>
         <h3 class="prod__name">Oro Líquido Capilar</h3>
         <p class="prod__desc">Unas gotas en medios y puntas para dar brillo.</p>
-        <p class="prod__price"><span class="pending">[—] €</span></p>
+        <p class="prod__price">18,80 €</p>
       </li>
   </ul>
   <div class="wrap prods__foot">
@@ -435,7 +436,7 @@
   </a>
 </div>
 
-<script src="js/main.js?v=6"></script>
-<script src="js/reservas.js?v=6"></script>
+<script src="js/main.js?v=7"></script>
+<script src="js/reservas.js?v=7"></script>
 </body>
 </html>

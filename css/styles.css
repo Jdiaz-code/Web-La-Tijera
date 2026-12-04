@@ -208,7 +208,8 @@ p{margin:0 0 1em}
 .prod__cat{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--salvia-texto);margin:0 0 .3rem}
 .prod__name{font-size:1.35rem;margin:0 0 .4rem}
 .prod__desc{font-size:.92rem;line-height:1.5;margin:0 0 .5rem}
-.prod__price{font-size:.85rem;margin:0}
+.prod__price{font-size:1rem;font-weight:400;color:var(--arcilla);margin:0}
+.prods__note{font-size:.8rem;margin:-.4rem 0 1rem}
 .prods__foot{margin-top:2rem}
 .prods__foot p{max-width:32em}
 
