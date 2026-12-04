@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="gestion.css?v=2">
+<link rel="stylesheet" href="gestion.css?v=3">
 </head>
 <body>
 
@@ -56,6 +56,15 @@
   <div id="ag-lista" class="lista"></div>
 </main>
 
+<!-- Historial -->
+<main class="vista" id="v-historial" hidden>
+  <h1 class="titulo">Historial</h1>
+  <p class="sub" id="hi-sub"></p>
+  <label class="buscar"><span class="vh">Buscar</span><input type="search" id="hi-buscar" placeholder="Buscar por nombre o teléfono" autocomplete="off"></label>
+  <div class="filtros" id="hi-filtros" role="group" aria-label="Filtrar por estado"></div>
+  <div id="hi-lista" class="hlista"></div>
+</main>
+
 <!-- Ajustes -->
 <main class="vista" id="v-mas" hidden>
   <h1 class="titulo">Más</h1>
@@ -79,6 +88,10 @@
   <button type="button" data-vista="agenda">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>
     Agenda
+  </button>
+  <button type="button" data-vista="historial">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+    Historial
   </button>
   <button type="button" data-vista="mas">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>
@@ -138,6 +151,6 @@
 
 <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
-<script src="gestion.js?v=2"></script>
+<script src="gestion.js?v=3"></script>
 </body>
 </html>

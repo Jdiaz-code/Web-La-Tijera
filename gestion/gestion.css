@@ -93,7 +93,7 @@ input:focus,select:focus{outline:none;border-color:var(--arcilla);box-shadow:0 0
 .bloque__t{font-weight:500}
 
 /* Barra de pestañas */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);
   padding-bottom:env(safe-area-inset-bottom);background:var(--blanco);border-top:1px solid rgba(46,38,34,.15)}
 .tabs button{position:relative;height:var(--tabs-h);display:grid;justify-items:center;align-content:center;gap:.15rem;
   border:0;background:transparent;font-size:.78rem;color:var(--salvia-texto);cursor:pointer}
@@ -139,3 +139,27 @@ input:focus,select:focus{outline:none;border-color:var(--arcilla);box-shadow:0 0
 .p-ayuda{color:var(--salvia-texto);font-size:.9rem}
 .p-msg{margin:0 0 1rem;padding:.75rem;background:var(--blanco);border-left:3px solid var(--salvia);white-space:pre-line;font-size:.95rem}
 .p-paso2 .btn{margin-top:.5rem}
+
+/* Historial */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.buscar{margin:0 0 .7rem}
+.filtros{display:flex;gap:.4rem;overflow-x:auto;margin:0 -1.1rem 1rem;padding:0 1.1rem .2rem;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.filtro{flex:none;min-height:38px;padding:.3rem .8rem;border:1px solid rgba(46,38,34,.25);border-radius:2rem;background:var(--blanco);font-size:.88rem;cursor:pointer}
+.filtro.is-on{background:var(--cafe);border-color:var(--cafe);color:var(--lino)}
+.filtro b{font-weight:500;margin-left:.25rem}
+.hlista{display:grid;gap:.5rem}
+.h{padding:.8rem .9rem;background:var(--blanco);border:1px solid rgba(46,38,34,.14);border-radius:2px}
+.h__fila{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem}
+.h__nombre{margin:0;font-weight:500}
+.h p{margin:0}
+.h__cita{font-size:.92rem}
+.h__cita::first-letter{text-transform:uppercase}
+.h__meta{font-size:.8rem;color:var(--salvia-texto)}
+.h__acc{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1rem;margin-top:.4rem}
+.h__acc a{font-size:.85rem;color:var(--tinta);text-underline-offset:3px}
+.h__seguro{width:100%;font-size:.85rem;color:var(--arcilla-osc)}
+.btn--borrar{color:var(--arcilla-osc) !important}
+.estado--cambiada{background:#C9B79F;color:var(--tinta)}
+.estado--rechazada,.estado--cancelada{background:var(--arena);color:var(--tinta)}
+.estado--propuesta{background:var(--arcilla);color:var(--blanco)}

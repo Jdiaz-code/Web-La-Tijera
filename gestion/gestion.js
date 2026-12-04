@@ -94,8 +94,10 @@
       { id: id(), servicio: "Corte", minutos: 45, fecha: d(3), hora: "12:30:00", nombre: "Carmen Ruiz", telefono: "611223344", nota: null, estado: "pendiente", origen: "web" },
       { id: id(), servicio: "Corte y cuidado de rizos", minutos: 90, fecha: d(0), hora: "11:00:00", nombre: "Marta", telefono: "622334455", nota: null, estado: "confirmada", origen: "web" },
       { id: id(), servicio: "Bloqueado", minutos: 60, fecha: d(0), hora: "13:00:00", nombre: "Bloqueado", telefono: null, nota: "Médico", estado: "bloqueo", origen: "salon" },
-      { id: id(), servicio: "Corte", minutos: 45, fecha: d(1), hora: "13:00:00", nombre: "Rosa", telefono: null, nota: null, estado: "confirmada", origen: "salon" }
-    ];
+      { id: id(), servicio: "Corte", minutos: 45, fecha: d(1), hora: "13:00:00", nombre: "Rosa", telefono: null, nota: null, estado: "confirmada", origen: "salon" },
+      { id: id(), servicio: "Recogido o peinado de evento", minutos: 60, fecha: iso(new Date(Date.now() - 6 * 864e5)), hora: "12:00:00", nombre: "Pilar Gómez", telefono: "633445566", nota: null, estado: "rechazada", origen: "web" },
+      { id: id(), servicio: "Corte", minutos: 45, fecha: iso(new Date(Date.now() - 3 * 864e5)), hora: "10:30:00", nombre: "Ana López", telefono: "644556677", nota: null, estado: "confirmada", origen: "web" }
+    ].map((r, i) => ({ creada: new Date(Date.now() - (i + 1) * 7 * 36e5).toISOString(), ...r }));
   })();
   async function apiDemo(ruta, o) {
     const m = (o.method || "GET").toUpperCase();
@@ -104,7 +106,7 @@
     if (m === "GET") return demoDb.slice().sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
     if (m === "PATCH") { const r = demoDb.find(x => x.id === decodeURIComponent(idq)); Object.assign(r, JSON.parse(o.body)); return [r]; }
     if (m === "DELETE") { const i = demoDb.findIndex(x => x.id === decodeURIComponent(idq)); demoDb.splice(i, 1); return []; }
-    if (m === "POST") { const r = { id: "demo-" + Date.now(), nota: null, telefono: null, ...JSON.parse(o.body) }; r.hora = r.hora.slice(0, 5) + ":00"; demoDb.push(r); return [r]; }
+    if (m === "POST") { const r = { id: "demo-" + Date.now(), creada: new Date().toISOString(), nota: null, telefono: null, ...JSON.parse(o.body) }; r.hora = r.hora.slice(0, 5) + ":00"; demoDb.push(r); return [r]; }
   }
 
   async function api(ruta, opciones = {}) {
@@ -126,7 +128,7 @@
 
   async function cargar(silencioso) {
     if (silencioso && document.querySelector(".t__wa:not([hidden])")) return; // no borrar un aviso a medias
-    const desde = iso(new Date(Date.now() - 86400000));
+    const desde = iso(new Date(Date.now() - 365 * 86400000)); // un año de historial
     try {
       citas = await api(`solicitudes?select=*&fecha=gte.${desde}&order=fecha.asc,hora.asc`, { method: "GET", headers: { Prefer: "" } });
       pintar();
@@ -149,7 +151,7 @@
     const cuando = contexto === "agenda" ? "" : `<p class="t__fecha">${esc(fechaLarga(s.fecha))}</p>`;
     let acciones = "";
     if (esPropuesta(s)) {
-      acciones = `<div class="t__acc"><button class="btn btn--sm" data-acc="confirmada" data-id="${s.id}">Ha dicho que sí</button><button class="btn btn--line btn--sm" data-acc="quitar" data-id="${s.id}">Ha dicho que no</button></div>`;
+      acciones = `<div class="t__acc"><button class="btn btn--sm" data-acc="confirmada" data-id="${s.id}">Ha dicho que sí</button><button class="btn btn--line btn--sm" data-acc="nodice" data-id="${s.id}">Ha dicho que no</button></div>`;
     } else if (s.estado === "pendiente") {
       acciones = `<div class="t__acc"><button class="btn btn--sm" data-acc="confirmada" data-id="${s.id}">Confirmar</button><button class="btn btn--line btn--sm" data-acc="proponer" data-id="${s.id}">Proponer otra hora</button><button class="btn btn--quiet btn--sm" data-acc="rechazada" data-id="${s.id}">Rechazar</button></div>`;
     } else if (s.estado === "confirmada" || s.estado === "bloqueo") {
@@ -202,6 +204,7 @@
     $("#ag-sub").textContent = `${fechaLarga(diaSel)}${conf ? ` · ${conf} ${conf === 1 ? "cita" : "citas"}` : ""}`;
     $("#ag-sub").style.textTransform = "none";
     $("#ag-lista").innerHTML = delDia.length ? delDia.map(s => tarjeta(s, "agenda")).join("") : `<p class="vacio">Nada apuntado este día.</p>`;
+    pintarHistorial();
     const sel = $("#dias .is-on"); if (sel && !pintar.hecho) { sel.scrollIntoView({ inline: "center", block: "nearest" }); pintar.hecho = true; }
   }
 
@@ -214,6 +217,9 @@
     caja.querySelectorAll("[data-acc]").forEach(x => { x.disabled = true; });
     try {
       if (acc === "proponer") { caja.querySelectorAll("[data-acc]").forEach(x => { x.disabled = false; }); return abrirPropuesta(s); }
+      if (acc === "nodice") {
+        await cambiarEstado(id, "cancelada"); pintar(); toast("Propuesta anulada"); return;
+      }
       if (acc === "quitar") {
         await api(`solicitudes?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
         citas = citas.filter(c => c.id !== id); pintar(); toast(s.estado === "bloqueo" ? "Bloqueo quitado" : "Propuesta quitada"); return;
@@ -223,8 +229,7 @@
       if (eraPropuesta && acc === "confirmada") {
         // libera las otras horas que se le propusieron a la misma clienta
         const otras = citas.filter(c => c.id !== id && esPropuesta(c) && c.telefono === s.telefono);
-        for (const o of otras) { await api(`solicitudes?id=eq.${encodeURIComponent(o.id)}`, { method: "DELETE" }); }
-        citas = citas.filter(c => !otras.includes(c));
+        for (const o of otras) { await cambiarEstado(o.id, "cancelada"); }
         otras.forEach(o => { const el = document.getElementById(`c-${o.id}`); if (el) el.remove(); });
       }
       const texto = { confirmada: "Cita confirmada", rechazada: "Solicitud rechazada", cancelada: "Cita anulada" }[acc];
@@ -250,6 +255,65 @@
   $("#dias").addEventListener("click", e => {
     const b = e.target.closest(".dia"); if (!b) return;
     diaSel = b.dataset.fecha; pintar();
+  });
+
+  /* ---------- Historial ---------- */
+  const FILTROS = [["todas", "Todas"], ["pendiente", "Pendientes"], ["confirmada", "Confirmadas"], ["cambiada", "Cambiadas"], ["propuesta", "Propuestas"], ["rechazada", "Rechazadas"], ["cancelada", "Anuladas"]];
+  const ETIQ = { pendiente: "Pendiente", confirmada: "Confirmada", cambiada: "Cambiada", propuesta: "Propuesta", rechazada: "Rechazada", cancelada: "Anulada" };
+  let filtro = "todas", borrando = null;
+  // "Cambiada" = rechazada a la que se le propuso otra hora (las propuestas guardan en la nota la cita original)
+  function estadoHist(s) {
+    if (esPropuesta(s)) return "propuesta";
+    if (s.estado === "rechazada" && s.telefono) {
+      const marca = `Propuesta a cambio del ${fechaLarga(s.fecha)} a las ${hhmm(s.hora)}`;
+      if (citas.some(c => c.telefono === s.telefono && c.nota === marca)) return "cambiada";
+    }
+    return s.estado;
+  }
+  const creadaTxt = c => { if (!c) return ""; const d = new Date(c); return `${d.getDate()} ${MESES[d.getMonth()].slice(0, 3)}, ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+  function pintarHistorial() {
+    const todas = citas.filter(c => c.estado !== "bloqueo").map(c => ({ c, e: estadoHist(c) }));
+    const q = $("#hi-buscar").value.trim().toLowerCase(), qd = q.replace(/\D/g, "");
+    const cuenta = e => todas.filter(x => e === "todas" || x.e === e).length;
+    $("#hi-filtros").innerHTML = FILTROS.filter(([k]) => k === "todas" || cuenta(k))
+      .map(([k, t]) => `<button type="button" class="filtro${k === filtro ? " is-on" : ""}" data-f="${k}" aria-pressed="${k === filtro}">${t}<b>${cuenta(k)}</b></button>`).join("");
+    const lista = todas
+      .filter(x => filtro === "todas" || x.e === filtro)
+      .filter(x => !q || x.c.nombre.toLowerCase().includes(q) || (qd.length > 2 && String(x.c.telefono || "").replace(/\D/g, "").includes(qd)))
+      .sort((a, b) => String(b.c.creada || b.c.fecha).localeCompare(String(a.c.creada || a.c.fecha)));
+    $("#hi-sub").textContent = `${lista.length} ${lista.length === 1 ? "solicitud" : "solicitudes"} · último año`;
+    $("#hi-lista").innerHTML = lista.length ? lista.map(({ c, e }) => `
+      <article class="h" id="h-${c.id}">
+        <div class="h__fila"><p class="h__nombre">${esc(c.nombre)}</p><span class="estado estado--${e}">${ETIQ[e] || e}</span></div>
+        <p class="h__cita">${esc(fechaLarga(c.fecha))} a las ${hhmm(c.hora)} · ${esc(c.servicio)}</p>
+        <p class="h__meta">${c.origen === "salon" ? (e === "propuesta" ? "Propuesta por ti" : "Apuntada en el salón") : "Pedida en la web"}${c.creada ? " el " + creadaTxt(c.creada) : ""}${c.nota && e !== "propuesta" ? " · " + esc(c.nota) : ""}</p>
+        <div class="h__acc">
+          ${c.telefono ? `<a href="${esc(waLink(c.telefono, `Hola, ${primerNombre(c.nombre)}. `))}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+          ${borrando === c.id
+            ? `<span class="h__seguro">¿Borrar para siempre?${["pendiente", "confirmada"].includes(c.estado) && c.fecha >= hoy() ? " La hora quedará libre en la web." : ""}</span>
+               <button type="button" class="btn btn--sm btn--borrar-si" data-borrar-si="${c.id}">Sí, borrar</button>
+               <button type="button" class="btn btn--quiet btn--sm" data-borrar-no>No</button>`
+            : `<button type="button" class="btn btn--quiet btn--sm btn--borrar" data-borrar="${c.id}">Borrar</button>`}
+        </div>
+      </article>`).join("") : `<p class="vacio">${q ? "No hay resultados." : "Todavía no hay solicitudes."}</p>`;
+  }
+  $("#hi-filtros").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filtro = b.dataset.f; pintarHistorial(); } });
+  $("#hi-buscar").addEventListener("input", pintarHistorial);
+  $("#hi-lista").addEventListener("click", async e => {
+    const b = e.target.closest("[data-borrar]");
+    if (b) { borrando = b.dataset.borrar; return pintarHistorial(); }
+    if (e.target.closest("[data-borrar-no]")) { borrando = null; return pintarHistorial(); }
+    const si = e.target.closest("[data-borrar-si]");
+    if (si) {
+      si.disabled = true;
+      try {
+        await api(`solicitudes?id=eq.${encodeURIComponent(si.dataset.borrarSi)}`, { method: "DELETE" });
+        citas = citas.filter(c => c.id !== si.dataset.borrarSi); borrando = null; pintar(); toast("Borrada");
+      } catch (ex) {
+        if (ex.message === "sin-sesion") return mostrarLogin();
+        si.disabled = false; toast("No se ha podido borrar. Prueba otra vez.");
+      }
+    }
   });
 
   /* ---------- Proponer otra hora ---------- */
