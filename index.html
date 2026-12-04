@@ -97,7 +97,6 @@
         <div class="service__body">
           <h3>Color natural</h3>
           <p>Color con barros y óleos vegetales. Tonos luminosos y una raíz menos marcada.</p>
-          <span class="price">desde <span class="pending">[—] €</span></span>
         </div>
       </article>
       <article class="service reveal">
@@ -105,7 +104,6 @@
         <div class="service__body">
           <h3>Corte y peinado</h3>
           <p>Cortes pensados para ti y para cómo te peinas en casa, no solo para salir del salón.</p>
-          <span class="price">desde <span class="pending">[—] €</span></span>
         </div>
       </article>
       <article class="service reveal">
@@ -113,7 +111,6 @@
         <div class="service__body">
           <h3>Pelo rizado</h3>
           <p>Corte y cuidado específico para rizos y ondas. Te enseñamos a definirlos tú misma.</p>
-          <span class="price">desde <span class="pending">[—] €</span></span>
         </div>
       </article>
       <article class="service reveal">
@@ -121,7 +118,6 @@
         <div class="service__body">
           <h3>Tratamientos</h3>
           <p>Cuero cabelludo graso, pelo seco o dañado, caída… Primero diagnóstico, luego tratamiento.</p>
-          <span class="price">desde <span class="pending">[—] €</span></span>
         </div>
       </article>
       <article class="service reveal">
@@ -129,10 +125,18 @@
         <div class="service__body">
           <h3>Recogidos y eventos</h3>
           <p>Bodas, comuniones, ferias o tu día especial. Recogidos que duran y se ven naturales.</p>
-          <span class="price">desde <span class="pending">[—] €</span></span>
         </div>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- Patio -->
+<section class="patio" aria-label="Nuestro patio">
+  <img src="img/patio.webp" width="800" height="1067" alt="Patio del salón con sillones de madera, cojines y un jazmín en flor" loading="lazy">
+  <div class="patio__text">
+    <p class="eyebrow eyebrow--light">Nuestro patio</p>
+    <p class="patio__line">Un rincón con jazmín<br><em>para que te tomes tu tiempo</em></p>
   </div>
 </section>
 
@@ -178,11 +182,6 @@
       <p class="eyebrow">Bodas y eventos</p>
       <h2>Vamos a ti<br><em>el día importante</em></h2>
       <p>Peinamos a domicilio para bodas, comuniones y cualquier celebración: a la novia, a la madrina y a quien haga falta. Llegamos con todo lo necesario para que tú solo tengas que disfrutar.</p>
-      <p><span class="pending">[PENDIENTE: precios, zona a la que nos desplazamos y si incluye prueba previa]</span></p>
-      <div class="events__actions">
-        <a href="#" class="btn btn--dark js-wa">Cuéntanos tu evento</a>
-        <a href="tel:+34952318826" class="btn btn--line">Llamar</a>
-      </div>
     </div>
   </div>
 </section>
@@ -197,14 +196,12 @@
       <p class="eyebrow">Productos</p>
       <h2>Tu rutina,<br><em>también en casa</em></h2>
       <p>En el salón tenemos la cosmética natural con la que trabajamos: champús, acondicionadores, sérums y aceites. Te ayudamos a elegir lo que tu pelo necesita, sin llenarte el baño de botes.</p>
-      <p class="note"><span class="pending">[PENDIENTE: confirmar si podemos nombrar la marca y vender online]</span></p>
     </div>
   </div>
   <div class="wrap">
     <p class="prods__title">¿Qué le pasa a tu pelo?</p>
     <div class="chips" role="group" aria-label="Filtrar productos por necesidad"><button type="button" class="chip is-on" data-f="todos" aria-pressed="true">Todos</button><button type="button" class="chip" data-f="seco" aria-pressed="false">Pelo seco</button><button type="button" class="chip" data-f="fino" aria-pressed="false">Pelo fino</button><button type="button" class="chip" data-f="graso" aria-pressed="false">Graso</button><button type="button" class="chip" data-f="caida" aria-pressed="false">Caída</button><button type="button" class="chip" data-f="sensible" aria-pressed="false">Sensible</button><button type="button" class="chip" data-f="rizos" aria-pressed="false">Rizos</button><button type="button" class="chip" data-f="danado" aria-pressed="false">Teñido o dañado</button></div>
     <p class="prods__hint">Desliza para ver más</p>
-    <p class="prods__note"><span class="pending">[PENDIENTE] Precios de referencia de la web de la marca. Confirmar los del salón.</span></p>
   </div>
   <ul class="prods" tabindex="0" role="region" aria-label="Productos del salón">
       <li class="prod" data-need="seco">
@@ -350,7 +347,7 @@
       <p>Durante años, en Huelin todo el mundo conocía <strong>La Tijera</strong>: la tienda de ropa de mi madre. Allí la tijera cortaba telas, arreglaba bajos y vestía a medio barrio.</p>
       <p>Yo crecí entre esas telas con un sueño: tener mi propia peluquería. Me costó muchos años y mucho esfuerzo, pero lo conseguí.</p>
       <p>Cuando llegó el momento de ponerle nombre, no hubo dudas. <em>La Tijera</em> sigue en el barrio, ahora cortando pelo, y lleva dentro la historia de mi madre.</p>
-      <p class="signature">— <span class="pending">[Nombre de la dueña]</span></p>
+      <p class="signature">— María Gallardo</p>
     </div>
     <figure class="story__photo reveal">
       <img src="img/salon.webp" width="765" height="1020" alt="El salón La Tijera: sillones negros, espejos en arco y suelo de madera" loading="lazy">
@@ -360,15 +357,6 @@
   <div class="stitch" aria-hidden="true">
     <svg viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 20 Q100 2 200 20 T400 20" /></svg>
     <span class="stitch__icon"><svg viewBox="0 0 32 32"><circle cx="8" cy="24" r="4"/><circle cx="24" cy="24" r="4"/><path d="M11 21 L26 4 M21 21 L6 4"/></svg></span>
-  </div>
-</section>
-
-<!-- Patio -->
-<section class="patio" aria-label="Nuestro patio">
-  <img src="img/patio.webp" width="800" height="1067" alt="Patio del salón con sillones de madera, cojines y un jazmín en flor" loading="lazy">
-  <div class="patio__text">
-    <p class="eyebrow eyebrow--light">Nuestro patio</p>
-    <p class="patio__line">Un rincón con jazmín<br><em>para que te tomes tu tiempo</em></p>
   </div>
 </section>
 
@@ -406,9 +394,9 @@
 
       <table class="hours">
         <caption>Horario</caption>
-        <tr><th>Martes – Jueves</th><td><span class="pending">[10:00 – 15:00]</span></td></tr>
-        <tr><th>Viernes</th><td><span class="pending">[10:00 – 18:30]</span></td></tr>
-        <tr><th>Sábado</th><td><span class="pending">[10:00 – 14:00]</span></td></tr>
+        <tr><th>Martes – Jueves</th><td>10:00 – 15:00</td></tr>
+        <tr><th>Viernes</th><td>10:00 – 18:30</td></tr>
+        <tr><th>Sábado</th><td>10:00 – 14:00</td></tr>
         <tr><th>Domingo y lunes</th><td>Cerrado</td></tr>
       </table>
 
