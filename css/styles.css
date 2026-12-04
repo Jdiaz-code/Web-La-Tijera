@@ -276,8 +276,8 @@ p{margin:0 0 1em}
 .gallery + .story{padding-top:3rem}
 
 /* Secretos del Agua */
-.sda{display:flex;gap:1.1rem;align-items:center;margin-top:1.8rem}
-.sda img{width:140px;flex:none;aspect-ratio:341/456;object-fit:cover}
+.sda{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.sda img{width:100%;max-width:340px;aspect-ratio:341/456;object-fit:cover}
 .sda p{margin:0;font-size:.95rem}
 .sda strong{font-weight:500}
 
