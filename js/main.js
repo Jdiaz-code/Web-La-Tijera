@@ -10,7 +10,7 @@ const DATOS = {
   mapaEmbed: "https://www.google.com/maps?q=Calle+Arganda+70,+29002+M%C3%A1laga&output=embed",
   maps: "https://www.google.com/maps?cid=16217639351109447756", // ficha de Google del salón
   // Reseñas: abre la ficha de Google. [PENDIENTE] cambiar por el enlace directo «Pedir reseñas» del perfil de empresa
-  resenas: "https://www.google.com/maps?cid=16217639351109447756"
+  resenas: "https://maps.app.goo.gl/gicFQVES3v31Nya88"
 };
 
 const waLink = `https://wa.me/${DATOS.whatsapp}?text=${encodeURIComponent(DATOS.mensajeWhatsapp)}`;
