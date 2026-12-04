@@ -1,0 +1,323 @@
+/* =========================================================
+   La Tijera · app de citas para la dueña
+   Ve las solicitudes de la web, las confirma o rechaza
+   y avisa a la clienta por WhatsApp.
+   ========================================================= */
+(function () {
+  "use strict";
+
+  /* ---------- Ajustes ---------- */
+  const SUPABASE = {
+    url: "https://gbybatighiizjnylupxu.supabase.co",
+    clave: "sb_publishable_C2OC6wzCijAR2vSKIKHhPg_wZqdHTbW",
+  };
+  const NEGOCIO = "La Tijera";
+  // [PENDIENTE] mismos servicios que en js/reservas.js
+  const SERVICIOS = [
+    ["Corte", 45], ["Color natural", 120], ["Mechas o balayage", 180],
+    ["Corte y cuidado de rizos", 90], ["Tratamiento", 60],
+    ["Recogido o peinado de evento", 60], ["Otro", 30]
+  ];
+  const DIAS_AGENDA = 21;
+  const REFRESCO_S = 60;
+
+  /* ---------- Utilidades ---------- */
+  const $ = s => document.querySelector(s);
+  const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  const DIAS_C = ["dom","lun","mar","mié","jue","vie","sáb"];
+  const pad = n => String(n).padStart(2, "0");
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const deIso = f => new Date(f + "T12:00");
+  const hoy = () => iso(new Date());
+  const hhmm = t => t.slice(0, 5);
+  const finHora = (t, min) => { const [h, m] = t.split(":").map(Number); const x = h * 60 + m + min; return `${pad(Math.floor(x / 60) % 24)}:${pad(x % 60)}`; };
+  const fechaLarga = f => { const d = deIso(f); return `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`; };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const telWa = t => { let n = String(t || "").replace(/\D/g, ""); if (n.length === 9) n = "34" + n; if (n.startsWith("0034")) n = n.slice(2); return n; };
+  const waLink = (tel, texto) => `https://wa.me/${telWa(tel)}?text=${encodeURIComponent(texto)}`;
+  const primerNombre = n => String(n || "").trim().split(/\s+/)[0];
+
+  const MENSAJES = {
+    confirmada: s => `Hola, ${primerNombre(s.nombre)}. Te confirmamos tu cita en ${NEGOCIO} el ${fechaLarga(s.fecha)} a las ${hhmm(s.hora)} (${s.servicio}). ¡Te esperamos! Si al final no puedes venir, avísanos por aquí.`,
+    rechazada: s => `Hola, ${primerNombre(s.nombre)}. Sentimos no poder darte cita el ${fechaLarga(s.fecha)} a las ${hhmm(s.hora)}. ¿Te viene bien otro día u otra hora? Dinos y te buscamos un hueco.`,
+    cancelada: s => `Hola, ${primerNombre(s.nombre)}. Tenemos que cambiar tu cita del ${fechaLarga(s.fecha)} a las ${hhmm(s.hora)}. ¿Te viene bien que busquemos otra hora?`
+  };
+
+  function toast(txt) {
+    const t = $("#toast"); t.textContent = txt; t.hidden = false;
+    clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 3000);
+  }
+
+  /* ---------- Sesión (Supabase Auth) ---------- */
+  const CLAVE_SESION = "latijera-sesion";
+  let sesion = null;
+  try { sesion = JSON.parse(localStorage.getItem(CLAVE_SESION)); } catch (e) { sesion = null; }
+  const guardar = s => { sesion = s; try { s ? localStorage.setItem(CLAVE_SESION, JSON.stringify(s)) : localStorage.removeItem(CLAVE_SESION); } catch (e) {} };
+
+  async function auth(tipo, cuerpo) {
+    const r = await fetch(`${SUPABASE.url}/auth/v1/token?grant_type=${tipo}`, {
+      method: "POST",
+      headers: { apikey: SUPABASE.clave, "Content-Type": "application/json" },
+      body: JSON.stringify(cuerpo)
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error_description || j.msg || "error");
+    return { access: j.access_token, refresh: j.refresh_token, caduca: Date.now() + (j.expires_in - 60) * 1000, email: j.user && j.user.email };
+  }
+
+  async function token() {
+    if (!sesion) throw new Error("sin-sesion");
+    if (Date.now() > sesion.caduca) {
+      try { guardar({ ...await auth("refresh_token", { refresh_token: sesion.refresh }), email: sesion.email }); }
+      catch (e) { guardar(null); throw new Error("sin-sesion"); }
+    }
+    return sesion.access;
+  }
+
+  /* Modo prueba: sin Supabase, con citas de ejemplo que no se guardan */
+  const DEMO = !SUPABASE.url || !SUPABASE.clave;
+  const demoDb = (() => {
+    const d = n => { const x = new Date(); x.setDate(x.getDate() + n); return iso(x); };
+    let n = 0; const id = () => "demo-" + (++n);
+    return [
+      { id: id(), servicio: "Color natural", minutos: 120, fecha: d(1), hora: "10:00:00", nombre: "Lucía Pérez", telefono: "600112233", nota: "Tengo el pelo muy fino", estado: "pendiente", origen: "web" },
+      { id: id(), servicio: "Corte", minutos: 45, fecha: d(3), hora: "12:30:00", nombre: "Carmen Ruiz", telefono: "611223344", nota: null, estado: "pendiente", origen: "web" },
+      { id: id(), servicio: "Corte y cuidado de rizos", minutos: 90, fecha: d(0), hora: "11:00:00", nombre: "Marta", telefono: "622334455", nota: null, estado: "confirmada", origen: "web" },
+      { id: id(), servicio: "Bloqueado", minutos: 60, fecha: d(0), hora: "13:00:00", nombre: "Bloqueado", telefono: null, nota: "Médico", estado: "bloqueo", origen: "salon" },
+      { id: id(), servicio: "Corte", minutos: 45, fecha: d(1), hora: "13:00:00", nombre: "Rosa", telefono: null, nota: null, estado: "confirmada", origen: "salon" }
+    ];
+  })();
+  async function apiDemo(ruta, o) {
+    const m = (o.method || "GET").toUpperCase();
+    const idq = (ruta.match(/id=eq\.([^&]+)/) || [])[1];
+    if (ruta.startsWith("gestoras")) return [{ user_id: "demo" }];
+    if (m === "GET") return demoDb.slice().sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+    if (m === "PATCH") { const r = demoDb.find(x => x.id === decodeURIComponent(idq)); Object.assign(r, JSON.parse(o.body)); return [r]; }
+    if (m === "DELETE") { const i = demoDb.findIndex(x => x.id === decodeURIComponent(idq)); demoDb.splice(i, 1); return []; }
+    if (m === "POST") { const r = { id: "demo-" + Date.now(), nota: null, telefono: null, ...JSON.parse(o.body) }; r.hora = r.hora.slice(0, 5) + ":00"; demoDb.push(r); return [r]; }
+  }
+
+  async function api(ruta, opciones = {}) {
+    if (DEMO) return apiDemo(ruta, opciones);
+    const t = await token();
+    const r = await fetch(`${SUPABASE.url}/rest/v1/${ruta}`, {
+      ...opciones,
+      headers: { apikey: SUPABASE.clave, Authorization: `Bearer ${t}`, "Content-Type": "application/json", Prefer: "return=representation", ...(opciones.headers || {}) }
+    });
+    if (r.status === 401) { guardar(null); throw new Error("sin-sesion"); }
+    const txt = await r.text();
+    if (!r.ok) { let m = txt; try { m = JSON.parse(txt).message; } catch (e) {} throw new Error(m || "error"); }
+    return txt ? JSON.parse(txt) : null;
+  }
+
+  /* ---------- Datos ---------- */
+  let citas = [];
+  let diaSel = hoy();
+
+  async function cargar(silencioso) {
+    if (silencioso && document.querySelector(".t__wa:not([hidden])")) return; // no borrar un aviso a medias
+    const desde = iso(new Date(Date.now() - 86400000));
+    try {
+      citas = await api(`solicitudes?select=*&fecha=gte.${desde}&order=fecha.asc,hora.asc`, { method: "GET", headers: { Prefer: "" } });
+      pintar();
+    } catch (e) {
+      if (e.message === "sin-sesion") return mostrarLogin();
+      if (!silencioso) toast("No se ha podido actualizar. Revisa la conexión.");
+    }
+  }
+
+  async function cambiarEstado(id, estado) {
+    const [s] = await api(`solicitudes?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify({ estado }) });
+    const i = citas.findIndex(c => c.id === id); if (i > -1) citas[i] = s;
+    return s;
+  }
+
+  /* ---------- Pintar ---------- */
+  function tarjeta(s, contexto) {
+    const tel = s.telefono ? `<a href="tel:${esc(telWa(s.telefono).replace(/^34/, ""))}">${esc(s.telefono)}</a>` : "";
+    const nota = s.nota ? `<p class="t__nota">${esc(s.nota)}</p>` : "";
+    const cuando = contexto === "agenda" ? "" : `<p class="t__fecha">${esc(fechaLarga(s.fecha))}</p>`;
+    let acciones = "";
+    if (s.estado === "pendiente") {
+      acciones = `<div class="t__acc"><button class="btn btn--sm" data-acc="confirmada" data-id="${s.id}">Confirmar</button><button class="btn btn--line btn--sm" data-acc="rechazada" data-id="${s.id}">Rechazar</button></div>`;
+    } else if (s.estado === "confirmada" || s.estado === "bloqueo") {
+      acciones = `<div class="t__acc"><button class="btn btn--quiet btn--sm" data-acc="${s.estado === "bloqueo" ? "quitar" : "cancelada"}" data-id="${s.id}">${s.estado === "bloqueo" ? "Quitar bloqueo" : "Anular cita"}</button></div>`;
+    }
+    const etiqueta = { pendiente: "Pendiente", confirmada: "Confirmada", rechazada: "Rechazada", cancelada: "Anulada", bloqueo: "Bloqueado" }[s.estado];
+    if (s.estado === "bloqueo") {
+      return `<article class="t t--bloqueo" id="c-${s.id}">
+        <p class="t__hora">${hhmm(s.hora)}<span>–${finHora(s.hora, s.minutos)}</span></p>
+        <div class="t__cuerpo"><p class="t__nombre">No disponible</p><p class="t__serv">${esc(s.nota || "Hueco bloqueado")}</p>${acciones}</div></article>`;
+    }
+    return `<article class="t t--${s.estado}" id="c-${s.id}">
+      <p class="t__hora">${hhmm(s.hora)}<span>–${finHora(s.hora, s.minutos)}</span></p>
+      <div class="t__cuerpo">
+        ${cuando}
+        <p class="t__nombre">${esc(s.nombre)} <span class="estado estado--${s.estado}">${etiqueta}</span></p>
+        <p class="t__serv">${esc(s.servicio)}${s.origen === "salon" ? " · apuntada en el salón" : ""}</p>
+        ${tel ? `<p class="t__tel">${tel}</p>` : ""}
+        ${nota}
+        ${acciones}
+        <div class="t__wa" hidden></div>
+      </div></article>`;
+  }
+
+  function pintar() {
+    const ahora = hoy();
+    const pend = citas.filter(c => c.estado === "pendiente" && c.fecha >= ahora);
+    // Solicitudes
+    $("#sol-sub").textContent = pend.length ? `${pend.length} por contestar` : "";
+    $("#sol-lista").innerHTML = pend.length ? pend.map(s => tarjeta(s, "sol")).join("")
+      : `<p class="vacio">No hay solicitudes nuevas.<br>Cuando alguien pida cita en la web, aparecerá aquí.</p>`;
+    const b = $("#badge"); b.textContent = pend.length; b.hidden = !pend.length;
+    document.title = (pend.length ? `(${pend.length}) ` : "") + "La Tijera · Citas";
+    if (navigator.setAppBadge) (pend.length ? navigator.setAppBadge(pend.length) : navigator.clearAppBadge()).catch(() => {});
+
+    // Agenda: tira de días
+    const dias = [];
+    for (let i = 0; i < DIAS_AGENDA; i++) { const d = new Date(); d.setDate(d.getDate() + i); dias.push(iso(d)); }
+    if (!dias.includes(diaSel)) dias.push(diaSel), dias.sort();
+    $("#dias").innerHTML = dias.map(f => {
+      const d = deIso(f);
+      const n = citas.filter(c => c.fecha === f && (c.estado === "confirmada" || c.estado === "pendiente")).length;
+      return `<button type="button" role="tab" class="dia${f === diaSel ? " is-on" : ""}" data-fecha="${f}" aria-selected="${f === diaSel}">
+        <span>${DIAS_C[d.getDay()]}</span><strong>${d.getDate()}</strong><i>${n ? n : ""}</i></button>`;
+    }).join("");
+    const delDia = citas.filter(c => c.fecha === diaSel && ["pendiente", "confirmada", "bloqueo"].includes(c.estado));
+    const conf = delDia.filter(c => c.estado === "confirmada").length;
+    $("#ag-sub").textContent = `${fechaLarga(diaSel)}${conf ? ` · ${conf} ${conf === 1 ? "cita" : "citas"}` : ""}`;
+    $("#ag-sub").style.textTransform = "none";
+    $("#ag-lista").innerHTML = delDia.length ? delDia.map(s => tarjeta(s, "agenda")).join("") : `<p class="vacio">Nada apuntado este día.</p>`;
+    const sel = $("#dias .is-on"); if (sel && !pintar.hecho) { sel.scrollIntoView({ inline: "center", block: "nearest" }); pintar.hecho = true; }
+  }
+
+  /* ---------- Acciones ---------- */
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("[data-acc]"); if (!b) return;
+    const id = b.dataset.id, acc = b.dataset.acc;
+    const s = citas.find(c => c.id === id); if (!s) return;
+    const caja = b.closest(".t");
+    caja.querySelectorAll("[data-acc]").forEach(x => { x.disabled = true; });
+    try {
+      if (acc === "quitar") {
+        await api(`solicitudes?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+        citas = citas.filter(c => c.id !== id); pintar(); toast("Bloqueo quitado"); return;
+      }
+      const nuevo = await cambiarEstado(id, acc);
+      const texto = { confirmada: "Cita confirmada", rechazada: "Solicitud rechazada", cancelada: "Cita anulada" }[acc];
+      // Mostrar el aviso por WhatsApp en la misma tarjeta (abrirlo solo con un toque, así el móvil no lo bloquea)
+      caja.querySelector(".t__acc").remove();
+      const est = caja.querySelector(".estado");
+      if (est) { est.className = `estado estado--${acc}`; est.textContent = { confirmada: "Confirmada", rechazada: "Rechazada", cancelada: "Anulada" }[acc]; }
+      const wa = caja.querySelector(".t__wa");
+      if (wa && nuevo.telefono) {
+        wa.innerHTML = `<p>${texto}. ¿Se lo dices?</p>
+          <a class="btn btn--wa btn--sm" href="${esc(waLink(nuevo.telefono, MENSAJES[acc](nuevo)))}" target="_blank" rel="noopener">Avisar por WhatsApp</a>
+          <button type="button" class="btn btn--quiet btn--sm" data-hecho>Hecho</button>`;
+        wa.hidden = false;
+      } else { toast(texto); pintar(); }
+    } catch (err) {
+      if (err.message === "sin-sesion") return mostrarLogin();
+      caja.querySelectorAll("[data-acc]").forEach(x => { x.disabled = false; });
+      toast(/ocupada/i.test(err.message) ? "Esa hora ya está ocupada por otra cita." : "No se ha podido guardar. Prueba otra vez.");
+    }
+  });
+  document.addEventListener("click", e => { if (e.target.closest("[data-hecho]") || e.target.closest(".btn--wa")) setTimeout(pintar, 300); });
+
+  $("#dias").addEventListener("click", e => {
+    const b = e.target.closest(".dia"); if (!b) return;
+    diaSel = b.dataset.fecha; pintar();
+  });
+
+  /* ---------- Navegación ---------- */
+  function ir(vista) {
+    document.querySelectorAll(".vista").forEach(v => { v.hidden = v.id !== `v-${vista}`; });
+    document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("is-on", b.dataset.vista === vista));
+    window.scrollTo(0, 0);
+  }
+  $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) ir(b.dataset.vista); });
+
+  function mostrarLogin() {
+    $("#tabs").hidden = true; $("#recargar").hidden = true;
+    document.querySelectorAll(".vista").forEach(v => { v.hidden = v.id !== "v-login"; });
+  }
+  function mostrarApp() {
+    $("#tabs").hidden = false; $("#recargar").hidden = false;
+    $("#mi-email").textContent = sesion.email || "";
+    ir("solicitudes");
+    cargar();
+  }
+
+  /* ---------- Entrar / salir ---------- */
+  $("#f-login").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, err = $("#login-error"), btn = f.querySelector("button");
+    err.hidden = true; btn.disabled = true; btn.textContent = "Entrando...";
+    try {
+      guardar(await auth("password", { email: f.email.value.trim(), password: f.password.value }));
+      const g = await api("gestoras?select=user_id", { method: "GET", headers: { Prefer: "" } });
+      if (!g.length) { guardar(null); throw new Error("permiso"); }
+      f.reset(); mostrarApp();
+    } catch (ex) {
+      err.textContent = ex.message === "permiso" ? "Esta cuenta no tiene permiso para ver las citas."
+        : /invalid/i.test(ex.message) ? "Email o contraseña incorrectos." : "No se ha podido entrar. Revisa la conexión.";
+      err.hidden = false;
+    } finally { btn.disabled = false; btn.textContent = "Entrar"; }
+  });
+
+  $("#salir").addEventListener("click", async () => {
+    if (DEMO) return toast("En modo prueba no hay sesión");
+    try { await fetch(`${SUPABASE.url}/auth/v1/logout`, { method: "POST", headers: { apikey: SUPABASE.clave, Authorization: `Bearer ${sesion.access}` } }); } catch (e) {}
+    guardar(null); citas = []; mostrarLogin();
+  });
+
+  $("#recargar").addEventListener("click", () => { cargar(); toast("Actualizado"); });
+
+  /* ---------- Añadir cita o bloqueo ---------- */
+  const dlg = $("#d-nueva"), fn = $("#f-nueva");
+  fn.servicio.innerHTML = SERVICIOS.map(([n, m]) => `<option value="${esc(n)}" data-min="${m}">${esc(n)}</option>`).join("");
+  fn.servicio.addEventListener("change", () => { fn.minutos.value = fn.servicio.selectedOptions[0].dataset.min; });
+  fn.addEventListener("change", e => {
+    if (e.target.name !== "tipo") return;
+    const bloqueo = fn.tipo.value === "bloqueo";
+    fn.querySelectorAll(".solo-cita").forEach(x => { x.hidden = bloqueo; });
+    fn.querySelectorAll(".solo-bloqueo").forEach(x => { x.hidden = !bloqueo; });
+  });
+  $("#abrir-nueva").addEventListener("click", () => {
+    fn.reset(); fn.fecha.value = diaSel; fn.minutos.value = SERVICIOS[0][1];
+    fn.querySelectorAll(".solo-cita").forEach(x => { x.hidden = false; });
+    fn.querySelectorAll(".solo-bloqueo").forEach(x => { x.hidden = true; });
+    $("#nueva-error").hidden = true;
+    dlg.showModal();
+  });
+  $("#cerrar-nueva").addEventListener("click", () => dlg.close());
+  fn.addEventListener("submit", async e => {
+    e.preventDefault();
+    const bloqueo = fn.tipo.value === "bloqueo", err = $("#nueva-error");
+    if (!bloqueo && !fn.nombre.value.trim()) { err.textContent = "Pon el nombre de la clienta."; err.hidden = false; return; }
+    const fila = bloqueo
+      ? { servicio: "Bloqueado", nombre: "Bloqueado", nota: fn.motivo.value.trim() || null, estado: "bloqueo" }
+      : { servicio: fn.servicio.value, nombre: fn.nombre.value.trim(), telefono: fn.telefono.value.trim() || null, estado: "confirmada" };
+    Object.assign(fila, { fecha: fn.fecha.value, hora: fn.hora.value, minutos: Number(fn.minutos.value), origen: "salon" });
+    try {
+      const [n] = await api("solicitudes", { method: "POST", body: JSON.stringify(fila) });
+      citas.push(n); citas.sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+      diaSel = n.fecha; dlg.close(); pintar(); toast(bloqueo ? "Hueco bloqueado" : "Cita apuntada");
+    } catch (ex) {
+      if (ex.message === "sin-sesion") { dlg.close(); return mostrarLogin(); }
+      err.textContent = /ocupada/i.test(ex.message) ? "Ya hay algo apuntado a esa hora." : "No se ha podido guardar. Revisa los datos.";
+      err.hidden = false;
+    }
+  });
+
+  /* ---------- Arranque ---------- */
+  if (DEMO) {
+    document.body.insertAdjacentHTML("afterbegin", `<p class="config">Modo prueba: citas de ejemplo, no se guarda nada.</p>`);
+    sesion = { email: "modo prueba" };
+  }
+  if (sesion) mostrarApp(); else mostrarLogin();
+  setInterval(() => { if (sesion && document.visibilityState === "visible") cargar(true); }, REFRESCO_S * 1000);
+  document.addEventListener("visibilitychange", () => { if (sesion && document.visibilityState === "visible") cargar(true); });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();

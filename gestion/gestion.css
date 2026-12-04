@@ -1,0 +1,124 @@
+/* La Tijera · app de citas (móvil primero) */
+:root{
+  --lino:#F3EEE7;--arena:#E6DCD0;--arcilla:#9A5B44;--arcilla-osc:#7E4734;
+  --salvia:#7D8B74;--salvia-texto:#5C6854;--tinta:#2E2622;--cafe:#3A2C25;--blanco:#FFFDF9;
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif;
+  --tabs-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:300 16px/1.5 var(--sans);color:var(--tinta);background:var(--lino);
+  padding-bottom:calc(var(--tabs-h) + env(safe-area-inset-bottom) + 1rem);min-height:100vh}
+button{font:inherit;color:inherit}
+[hidden]{display:none !important}
+
+.config{margin:0;padding:.6rem 1rem;background:var(--arcilla);color:var(--blanco);font-size:.85rem}
+
+/* Cabecera */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
+  padding:calc(env(safe-area-inset-top) + .7rem) 1.1rem .7rem;background:var(--cafe);color:var(--lino)}
+.top__brand{margin:0;font-family:var(--serif);font-size:1.5rem;font-weight:500;line-height:1}
+.top__brand span{font-family:var(--sans);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-left:.35rem}
+.top__btn{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;color:var(--lino);cursor:pointer}
+
+/* Vistas */
+.vista{padding:1.25rem 1.1rem 0;max-width:40rem;margin:0 auto}
+.titulo{font-family:var(--serif);font-weight:400;font-size:2.1rem;line-height:1.05;color:var(--arcilla);margin:0 0 .2rem}
+.titulo-fila{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.sub{margin:0 0 1rem;color:var(--salvia-texto)}
+.sub::first-letter{text-transform:uppercase}
+.vacio{padding:2.5rem 1rem;text-align:center;color:var(--salvia-texto);border:1px dashed rgba(46,38,34,.25);border-radius:2px}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem 1.1rem;
+  border:1px solid var(--arcilla);border-radius:2px;background:var(--arcilla);color:var(--blanco);
+  font-weight:400;font-size:.95rem;text-decoration:none;cursor:pointer}
+.btn--line{background:transparent;color:var(--arcilla)}
+.btn.btn--quiet{background:transparent;border-color:transparent;padding-left:0;padding-right:0;color:var(--salvia-texto);text-decoration:underline;text-underline-offset:3px}
+.btn--wa{background:var(--salvia-texto);border-color:var(--salvia-texto)}
+.btn--sm{min-height:42px;padding:.4rem .95rem;font-size:.9rem}
+.btn--full{width:100%}
+.btn:disabled{opacity:.5}
+.btn:focus-visible,.dia:focus-visible,.tabs button:focus-visible{outline:2px solid var(--arcilla);outline-offset:2px}
+
+/* Lista de citas */
+.lista{display:grid;gap:.7rem}
+.t{display:grid;grid-template-columns:4.2rem 1fr;gap:.9rem;padding:1rem;background:var(--blanco);
+  border:1px solid rgba(46,38,34,.14);border-radius:2px}
+.t--pendiente{border-left:3px solid var(--arcilla)}
+.t--confirmada{border-left:3px solid var(--salvia)}
+.t--rechazada,.t--cancelada{opacity:.6}
+.t--bloqueo{background:repeating-linear-gradient(135deg,var(--arena) 0 8px,#EDE5DB 8px 16px);border-color:transparent}
+.t__hora{margin:0;font-family:var(--serif);font-size:1.6rem;font-weight:500;line-height:1}
+.t__hora span{display:block;font-family:var(--sans);font-size:.8rem;font-weight:300;color:var(--salvia-texto);margin-top:.3rem}
+.t__cuerpo p{margin:0}
+.t__fecha{font-size:.85rem;color:var(--arcilla);font-weight:400}
+.t__fecha::first-letter{text-transform:uppercase}
+.t__nombre{font-weight:500;font-size:1.05rem}
+.t__serv{color:var(--salvia-texto);font-size:.95rem}
+.t__tel a{color:var(--tinta);text-underline-offset:3px}
+.t__nota{margin-top:.4rem !important;padding:.45rem .6rem;background:var(--lino);font-size:.9rem}
+.t__acc,.t__wa{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-top:.8rem;align-items:center}
+.t__wa p{width:100%;font-size:.9rem}
+.estado{display:inline-block;margin-left:.3rem;padding:.05rem .45rem;font-size:.7rem;font-weight:400;letter-spacing:.06em;
+  text-transform:uppercase;vertical-align:.15em;border-radius:2px;background:var(--arena)}
+.estado--pendiente{background:var(--arcilla);color:var(--blanco)}
+.estado--confirmada{background:var(--salvia-texto);color:var(--blanco)}
+
+/* Tira de días */
+.dias{display:flex;gap:.4rem;overflow-x:auto;scroll-snap-type:x proximity;margin:.8rem -1.1rem 1rem;padding:0 1.1rem .3rem;scrollbar-width:none}
+.dias::-webkit-scrollbar{display:none}
+.dia{flex:none;scroll-snap-align:center;width:3.4rem;padding:.45rem 0 .35rem;display:grid;justify-items:center;gap:.05rem;
+  border:1px solid rgba(46,38,34,.18);border-radius:2px;background:var(--blanco);cursor:pointer}
+.dia span{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--salvia-texto)}
+.dia strong{font-family:var(--serif);font-size:1.45rem;font-weight:500;line-height:1}
+.dia i{font-style:normal;font-size:.72rem;height:1em;color:var(--arcilla);font-weight:500}
+.dia.is-on{background:var(--cafe);border-color:var(--cafe);color:var(--lino)}
+.dia.is-on span,.dia.is-on i{color:var(--arena)}
+
+/* Login */
+.login{padding-top:2rem}
+.login h1{font-family:var(--serif);font-weight:400;font-size:2.4rem;color:var(--arcilla);margin:0 0 .3rem}
+.login > p{margin:0 0 1.5rem;color:var(--salvia-texto)}
+label{display:block;margin-bottom:1rem;font-size:.9rem}
+input,select,textarea{display:block;width:100%;margin-top:.3rem;padding:.65rem .75rem;min-height:46px;
+  font:300 16px var(--sans);color:var(--tinta);background:var(--blanco);border:1px solid rgba(46,38,34,.3);border-radius:2px}
+input:focus,select:focus{outline:none;border-color:var(--arcilla);box-shadow:0 0 0 1px var(--arcilla)}
+.aviso{color:var(--arcilla-osc);font-weight:400;margin:0 0 1rem}
+.opc{color:var(--salvia-texto)}
+
+/* Más */
+.bloque{padding:1.1rem 0;border-bottom:1px dashed rgba(46,38,34,.22)}
+.bloque p{margin:0 0 .6rem}
+.bloque__t{font-weight:500}
+
+/* Barra de pestañas */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);
+  padding-bottom:env(safe-area-inset-bottom);background:var(--blanco);border-top:1px solid rgba(46,38,34,.15)}
+.tabs button{position:relative;height:var(--tabs-h);display:grid;justify-items:center;align-content:center;gap:.15rem;
+  border:0;background:transparent;font-size:.78rem;color:var(--salvia-texto);cursor:pointer}
+.tabs svg{width:24px;height:24px}
+.tabs button.is-on{color:var(--arcilla);font-weight:500}
+.badge{position:absolute;top:.45rem;left:calc(50% + .35rem);min-width:1.25rem;height:1.25rem;padding:0 .3rem;border-radius:1rem;
+  background:var(--arcilla);color:var(--blanco);font-size:.72rem;line-height:1.25rem;font-weight:500}
+
+/* Hoja para añadir */
+.hoja{width:100%;max-width:34rem;margin:auto auto 0;padding:1.3rem 1.1rem calc(1.3rem + env(safe-area-inset-bottom));
+  border:0;border-radius:2px 2px 0 0;background:var(--lino);color:var(--tinta);max-height:92vh;overflow:auto}
+.hoja::backdrop{background:rgba(46,38,34,.45)}
+.hoja__t{font-family:var(--serif);font-size:1.7rem;color:var(--arcilla);margin:0 0 1rem}
+.hoja__acciones{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.5rem}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.seg{display:grid;grid-template-columns:1fr 1fr;margin-bottom:1rem;border:1px solid var(--arcilla);border-radius:2px}
+.seg label{margin:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;padding:.6rem;text-align:center;color:var(--arcilla);cursor:pointer}
+.seg input:checked + span{background:var(--arcilla);color:var(--blanco)}
+.seg input:focus-visible + span{outline:2px solid var(--tinta);outline-offset:-4px}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--tabs-h) + env(safe-area-inset-bottom) + .8rem);transform:translateX(-50%);
+  z-index:20;margin:0;padding:.6rem 1rem;background:var(--cafe);color:var(--lino);border-radius:2px;font-size:.9rem;white-space:nowrap}
+
+@media (min-width:700px){
+  .hoja{margin:auto;border-radius:2px}
+}

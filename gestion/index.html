@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>La Tijera · Citas</title>
+<meta name="theme-color" content="#3A2C25">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="La Tijera">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gestion.css">
+</head>
+<body>
+
+<header class="top">
+  <p class="top__brand">La Tijera <span>citas</span></p>
+  <button type="button" class="top__btn" id="recargar" aria-label="Actualizar" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>
+  </button>
+</header>
+
+<!-- Entrar -->
+<main class="vista" id="v-login" hidden>
+  <form class="login" id="f-login">
+    <h1>Hola de nuevo</h1>
+    <p>Entra con tu email y contraseña para ver las citas.</p>
+    <label>Email<input type="email" name="email" autocomplete="username" required></label>
+    <label>Contraseña<input type="password" name="password" autocomplete="current-password" required></label>
+    <p class="aviso" id="login-error" role="alert" hidden></p>
+    <button class="btn btn--full" type="submit">Entrar</button>
+  </form>
+</main>
+
+<!-- Solicitudes nuevas -->
+<main class="vista" id="v-solicitudes" hidden>
+  <h1 class="titulo">Solicitudes</h1>
+  <p class="sub" id="sol-sub"></p>
+  <div id="sol-lista" class="lista"></div>
+</main>
+
+<!-- Agenda -->
+<main class="vista" id="v-agenda" hidden>
+  <div class="titulo-fila">
+    <h1 class="titulo">Agenda</h1>
+    <button type="button" class="btn btn--line btn--sm" id="abrir-nueva">Añadir</button>
+  </div>
+  <div class="dias" id="dias" role="tablist" aria-label="Días"></div>
+  <p class="sub" id="ag-sub"></p>
+  <div id="ag-lista" class="lista"></div>
+</main>
+
+<!-- Ajustes -->
+<main class="vista" id="v-mas" hidden>
+  <h1 class="titulo">Más</h1>
+  <div class="bloque">
+    <p class="bloque__t">Tu cuenta</p>
+    <p id="mi-email"></p>
+    <button type="button" class="btn btn--line" id="salir">Cerrar sesión</button>
+  </div>
+  <div class="bloque">
+    <p class="bloque__t">Instalar en el móvil</p>
+    <p><strong>iPhone:</strong> en Safari, botón Compartir y "Añadir a pantalla de inicio".</p>
+    <p><strong>Android:</strong> en Chrome, menú de los tres puntos e "Instalar aplicación".</p>
+  </div>
+</main>
+
+<nav class="tabs" id="tabs" hidden>
+  <button type="button" data-vista="solicitudes" class="is-on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
+    Solicitudes <span class="badge" id="badge" hidden></span>
+  </button>
+  <button type="button" data-vista="agenda">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>
+    Agenda
+  </button>
+  <button type="button" data-vista="mas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>
+    Más
+  </button>
+</nav>
+
+<!-- Añadir cita o bloquear hueco -->
+<dialog class="hoja" id="d-nueva" aria-labelledby="d-nueva-t">
+  <form id="f-nueva" method="dialog">
+    <p class="hoja__t" id="d-nueva-t" tabindex="-1" autofocus>Añadir a la agenda</p>
+    <div class="seg" role="radiogroup" aria-label="Tipo">
+      <label><input type="radio" name="tipo" value="cita" checked><span>Cita</span></label>
+      <label><input type="radio" name="tipo" value="bloqueo"><span>Bloquear hueco</span></label>
+    </div>
+    <div class="fila">
+      <label>Día<input type="date" name="fecha" required></label>
+      <label>Hora<input type="time" name="hora" step="900" required></label>
+    </div>
+    <label class="solo-cita">Servicio
+      <select name="servicio"></select>
+    </label>
+    <label>Duración (minutos)<input type="number" name="minutos" min="15" max="360" step="15" value="60" required></label>
+    <label class="solo-cita">Nombre<input name="nombre" maxlength="80"></label>
+    <label class="solo-cita">Teléfono <span class="opc">(opcional)</span><input name="telefono" type="tel" maxlength="20"></label>
+    <label class="solo-bloqueo" hidden>Motivo <span class="opc">(opcional)</span><input name="motivo" maxlength="80" placeholder="Médico, formación..."></label>
+    <p class="aviso" id="nueva-error" role="alert" hidden></p>
+    <div class="hoja__acciones">
+      <button type="button" class="btn btn--line" id="cerrar-nueva">Cancelar</button>
+      <button type="submit" class="btn" value="ok">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+
+<script src="gestion.js"></script>
+</body>
+</html>

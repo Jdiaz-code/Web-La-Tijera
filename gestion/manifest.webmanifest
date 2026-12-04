@@ -1,0 +1,16 @@
+{
+  "name": "La Tijera · Citas",
+  "short_name": "La Tijera",
+  "description": "Solicitudes de cita y agenda de BioPeluquería La Tijera",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3EEE7",
+  "theme_color": "#3A2C25",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
