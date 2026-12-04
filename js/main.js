@@ -8,7 +8,9 @@ const DATOS = {
   instagram: "https://www.instagram.com/", // [PENDIENTE] enlace a su perfil
   facebook: "https://www.facebook.com/",   // [PENDIENTE] enlace a su página
   mapaEmbed: "https://www.google.com/maps?q=Calle+Arganda+70,+29002+M%C3%A1laga&output=embed",
-  maps: "https://www.google.com/maps/search/?api=1&query=Calle+Arganda+70%2C+29002+M%C3%A1laga" // se puede cambiar por el enlace de su ficha de Google
+  maps: "https://www.google.com/maps?cid=16217639351109447756", // ficha de Google del salón
+  // Reseñas: abre la ficha de Google. [PENDIENTE] cambiar por el enlace directo «Pedir reseñas» del perfil de empresa
+  resenas: "https://www.google.com/maps?cid=16217639351109447756"
 };
 
 const waLink = `https://wa.me/${DATOS.whatsapp}?text=${encodeURIComponent(DATOS.mensajeWhatsapp)}`;
@@ -16,6 +18,7 @@ document.querySelectorAll(".js-wa").forEach(a => { a.href = waLink; a.target = "
 document.querySelectorAll(".js-insta").forEach(a => { a.href = DATOS.instagram; a.target = "_blank"; a.rel = "noopener"; });
 document.querySelectorAll(".js-fb").forEach(a => { a.href = DATOS.facebook; a.target = "_blank"; a.rel = "noopener"; });
 document.querySelectorAll(".js-maps").forEach(a => { a.href = DATOS.maps; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll(".js-resenas").forEach(a => { a.href = DATOS.resenas; a.target = "_blank"; a.rel = "noopener"; });
 const y = document.getElementById("year");
 if (y) y.textContent = new Date().getFullYear();
 
