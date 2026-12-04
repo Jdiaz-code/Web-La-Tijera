@@ -3,12 +3,12 @@
    Cambia aquí los datos de contacto y se actualizan en toda la web.
    ========================================================= */
 const DATOS = {
-  whatsapp: "34000000000",          // [PENDIENTE] número con prefijo 34, sin espacios ni +
+  whatsapp: "34000000000",          // [PENDIENTE] móvil de WhatsApp con prefijo 34, sin espacios ni + (el 952 31 88 26 es fijo)
   mensajeWhatsapp: "¡Hola! Me gustaría pedir cita en La Tijera.",
   instagram: "https://www.instagram.com/", // [PENDIENTE] enlace a su perfil
   facebook: "https://www.facebook.com/",   // [PENDIENTE] enlace a su página
-  mapaEmbed: "https://www.google.com/maps?q=Huelin,+M%C3%A1laga&output=embed", // [PENDIENTE] cambiar por la dirección exacta
-  maps: "https://www.google.com/maps/search/?api=1&query=Huelin+M%C3%A1laga" // [PENDIENTE] enlace a su ficha
+  mapaEmbed: "https://www.google.com/maps?q=Calle+Arganda+70,+29002+M%C3%A1laga&output=embed",
+  maps: "https://www.google.com/maps/search/?api=1&query=Calle+Arganda+70%2C+29002+M%C3%A1laga" // se puede cambiar por el enlace de su ficha de Google
 };
 
 const waLink = `https://wa.me/${DATOS.whatsapp}?text=${encodeURIComponent(DATOS.mensajeWhatsapp)}`;

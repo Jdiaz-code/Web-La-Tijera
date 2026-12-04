@@ -170,7 +170,10 @@ p{margin:0 0 1em}
 /* ---------- Visítanos ---------- */
 .visit{padding:5.5rem 0;background:var(--blanco)}
 .visit__grid{display:grid;gap:2.5rem}
-.visit__addr{font-size:1.05rem}
+.visit__addr{font-size:1.05rem;margin-bottom:.4rem}
+.visit__tel a{color:var(--arcilla);white-space:nowrap}
+.foot__addr{margin:0;font-size:.85rem;opacity:.8}
+.foot__addr a{white-space:nowrap}
 .hours{width:100%;border-collapse:collapse;margin:1.5rem 0 2rem}
 .hours caption{text-align:left;font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--salvia-texto);padding-bottom:.6rem}
 .hours th,.hours td{padding:.8rem 0;border-bottom:1px solid var(--arena);text-align:left;font-weight:300}
@@ -313,7 +316,7 @@ p{margin:0 0 1em}
   .visit__map iframe,.map-ph{aspect-ratio:4/3}
 
   .foot__grid{grid-template-columns:1fr auto;text-align:left;justify-items:start;align-items:center}
-  .foot__claim,.foot__copy{grid-column:1}
+  .foot__claim,.foot__copy,.foot__addr{grid-column:1}
   .foot__links{grid-column:2;grid-row:2}
   .foot__social{grid-column:2;grid-row:1;justify-content:flex-end}
   .prods{grid-auto-flow:row;grid-template-columns:repeat(6,1fr);overflow:visible;width:min(1180px,100% - 2.5rem);margin:0 auto;padding:0}
