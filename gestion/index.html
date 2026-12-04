@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="gestion.css?v=3">
+<link rel="stylesheet" href="gestion.css?v=4">
 </head>
 <body>
 
@@ -51,7 +51,20 @@
     <h1 class="titulo">Agenda</h1>
     <button type="button" class="btn btn--line btn--sm" id="abrir-nueva">Añadir</button>
   </div>
-  <div class="dias" id="dias" role="tablist" aria-label="Días"></div>
+  <div class="cal">
+    <div class="cal__head">
+      <button type="button" class="cal__nav" data-mes="-1" aria-label="Mes anterior">&#8249;</button>
+      <p class="cal__mes" id="mes-t" aria-live="polite"></p>
+      <button type="button" class="cal__nav" data-mes="1" aria-label="Mes siguiente">&#8250;</button>
+    </div>
+    <div class="cal__dow" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+    <div class="dias" id="dias" role="group" aria-label="Días del mes"></div>
+    <div class="cal__pie">
+      <span class="cal__ley"><i class="ley-n">2</i> citas confirmadas</span>
+      <span class="cal__ley"><b class="dia__p"></b> solicitud pendiente</span>
+      <button type="button" class="btn btn--quiet btn--sm" id="hoy-btn">Ir a hoy</button>
+    </div>
+  </div>
   <p class="sub" id="ag-sub"></p>
   <div id="ag-lista" class="lista"></div>
 </main>
@@ -151,6 +164,6 @@
 
 <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
-<script src="gestion.js?v=3"></script>
+<script src="gestion.js?v=4"></script>
 </body>
 </html>

@@ -22,7 +22,6 @@
     ["Corte y cuidado de rizos", 90], ["Tratamiento", 60],
     ["Recogido o peinado de evento", 60], ["Otro", 30]
   ];
-  const DIAS_AGENDA = 21;
   const REFRESCO_S = 60;
 
   /* ---------- Utilidades ---------- */
@@ -125,6 +124,8 @@
   /* ---------- Datos ---------- */
   let citas = [];
   let diaSel = hoy();
+  let mesAg = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
+  const irAMes = f => { const d = deIso(f); mesAg = new Date(d.getFullYear(), d.getMonth(), 1); };
 
   async function cargar(silencioso) {
     if (silencioso && document.querySelector(".t__wa:not([hidden])")) return; // no borrar un aviso a medias
@@ -189,23 +190,28 @@
     document.title = (pend.length ? `(${pend.length}) ` : "") + "La Tijera · Citas";
     if (navigator.setAppBadge) (pend.length ? navigator.setAppBadge(pend.length) : navigator.clearAppBadge()).catch(() => {});
 
-    // Agenda: tira de días
-    const dias = [];
-    for (let i = 0; i < DIAS_AGENDA; i++) { const d = new Date(); d.setDate(d.getDate() + i); dias.push(iso(d)); }
-    if (!dias.includes(diaSel)) dias.push(diaSel), dias.sort();
-    $("#dias").innerHTML = dias.map(f => {
-      const d = deIso(f);
-      const n = citas.filter(c => c.fecha === f && (c.estado === "confirmada" || c.estado === "pendiente")).length;
-      return `<button type="button" role="tab" class="dia${f === diaSel ? " is-on" : ""}" data-fecha="${f}" aria-selected="${f === diaSel}">
-        <span>${DIAS_C[d.getDay()]}</span><strong>${d.getDate()}</strong><i>${n ? n : ""}</i></button>`;
-    }).join("");
+    // Agenda: mes completo
+    const m = mesAg;
+    $("#mes-t").textContent = `${MESES[m.getMonth()]} ${m.getFullYear()}`;
+    const finMes = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+    let celdas = "<span></span>".repeat((m.getDay() + 6) % 7); // lunes primero
+    for (let dd = 1; dd <= finMes; dd++) {
+      const f = iso(new Date(m.getFullYear(), m.getMonth(), dd));
+      const deldia = citas.filter(c => c.fecha === f);
+      const n = deldia.filter(c => c.estado === "confirmada").length;
+      const p = deldia.some(c => c.estado === "pendiente");
+      const cerrado = !HORARIO[deIso(f).getDay()];
+      const cls = ["dia", f === diaSel && "is-on", f === hoy() && "is-hoy", cerrado && "is-cerrado", f < hoy() && "is-pasado"].filter(Boolean).join(" ");
+      celdas += `<button type="button" class="${cls}" data-fecha="${f}" aria-pressed="${f === diaSel}" aria-label="${fechaLarga(f)}${n ? `, ${n} citas` : ""}${p ? ", con solicitudes pendientes" : ""}">
+        <strong>${dd}</strong><i>${n || ""}${p ? '<b class="dia__p" aria-hidden="true"></b>' : ""}</i></button>`;
+    }
+    $("#dias").innerHTML = celdas;
     const delDia = citas.filter(c => c.fecha === diaSel && ["pendiente", "confirmada", "bloqueo"].includes(c.estado));
     const conf = delDia.filter(c => c.estado === "confirmada").length;
     $("#ag-sub").textContent = `${fechaLarga(diaSel)}${conf ? ` · ${conf} ${conf === 1 ? "cita" : "citas"}` : ""}`;
     $("#ag-sub").style.textTransform = "none";
     $("#ag-lista").innerHTML = delDia.length ? delDia.map(s => tarjeta(s, "agenda")).join("") : `<p class="vacio">Nada apuntado este día.</p>`;
     pintarHistorial();
-    const sel = $("#dias .is-on"); if (sel && !pintar.hecho) { sel.scrollIntoView({ inline: "center", block: "nearest" }); pintar.hecho = true; }
   }
 
   /* ---------- Acciones ---------- */
@@ -252,9 +258,14 @@
   });
   document.addEventListener("click", e => { if (e.target.closest("[data-hecho]") || e.target.closest(".btn--wa")) setTimeout(pintar, 300); });
 
+  document.querySelectorAll("[data-mes]").forEach(b => b.addEventListener("click", () => {
+    mesAg = new Date(mesAg.getFullYear(), mesAg.getMonth() + Number(b.dataset.mes), 1); pintar();
+  }));
+  $("#hoy-btn").addEventListener("click", () => { diaSel = hoy(); irAMes(diaSel); pintar(); });
   $("#dias").addEventListener("click", e => {
     const b = e.target.closest(".dia"); if (!b) return;
     diaSel = b.dataset.fecha; pintar();
+    setTimeout(() => $("#ag-sub").scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   });
 
   /* ---------- Historial ---------- */
@@ -472,7 +483,7 @@
     try {
       const [n] = await api("solicitudes", { method: "POST", body: JSON.stringify(fila) });
       citas.push(n); citas.sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
-      diaSel = n.fecha; dlg.close(); pintar(); toast(bloqueo ? "Hueco bloqueado" : "Cita apuntada");
+      diaSel = n.fecha; irAMes(diaSel); dlg.close(); pintar(); toast(bloqueo ? "Hueco bloqueado" : "Cita apuntada");
     } catch (ex) {
       if (ex.message === "sin-sesion") { dlg.close(); return mostrarLogin(); }
       err.textContent = /ocupada/i.test(ex.message) ? "Ya hay algo apuntado a esa hora." : "No se ha podido guardar. Revisa los datos.";
