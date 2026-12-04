@@ -63,7 +63,7 @@
     if (DEMO) return ocupadasDemo(desde, hasta);
     const r = await fetch(`${SUPABASE.url}/rest/v1/rpc/huecos_ocupados`, {
       method: "POST",
-      headers: { apikey: SUPABASE.clave, Authorization: `Bearer ${SUPABASE.clave}`, "Content-Type": "application/json" },
+      headers: { apikey: SUPABASE.clave, "Content-Type": "application/json" },
       body: JSON.stringify({ desde, hasta })
     });
     if (!r.ok) throw new Error("No se pudo consultar la disponibilidad");
@@ -74,12 +74,12 @@
     if (DEMO) { await new Promise(r => setTimeout(r, 700)); return; }
     const r = await fetch(`${SUPABASE.url}/rest/v1/solicitudes`, {
       method: "POST",
-      headers: { apikey: SUPABASE.clave, Authorization: `Bearer ${SUPABASE.clave}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+      headers: { apikey: SUPABASE.clave, "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify(solicitud)
     });
     if (!r.ok) {
       const t = await r.text();
-      throw new Error(t.includes("ocupad") ? "ocupada" : "error");
+      throw new Error(t.includes("ocupad") ? "ocupada" : t.includes("Demasiadas") ? "demasiadas" : "error");
     }
   }
 
@@ -316,6 +316,8 @@
       btn.disabled = false; btn.textContent = "Enviar solicitud";
       err.textContent = ex.message === "ocupada"
         ? "Vaya, alguien acaba de pedir esa hora. Elige otra, por favor."
+        : ex.message === "demasiadas"
+        ? "Ya tienes varias solicitudes pendientes. Espera a que te contestemos o escríbenos por WhatsApp."
         : "No se ha podido enviar. Prueba otra vez o escríbenos por WhatsApp.";
       err.hidden = false;
       if (ex.message === "ocupada") { await pintarMes(); pintarHoras(); }

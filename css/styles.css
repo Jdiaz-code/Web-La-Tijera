@@ -240,6 +240,18 @@ p{margin:0 0 1em}
   .reveal{opacity:1;transform:none}
 }
 
+/* Portada en móvil: la foto con el nombre se ve entera arriba y el texto debajo */
+@media (max-width:699px){
+  .hero{height:auto;min-height:0;display:block;background:var(--cafe)}
+  .hero picture{display:block}
+  .hero__img{position:static;width:100%;height:auto;aspect-ratio:787/791;animation:none;transform:none}
+  .hero__veil,.hero__scroll{display:none}
+  .hero__content{padding:2.2rem 1.5rem 3rem}
+  .hero h1{font-size:clamp(2.4rem,10vw,3rem)}
+  .top:not(.is-solid):not(.menu-open){color:var(--tinta)}
+  .top:not(.is-solid):not(.menu-open) .brand{visibility:hidden}
+}
+
 /* =========================================================
    Tablet
    ========================================================= */
