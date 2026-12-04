@@ -194,7 +194,12 @@ p{margin:0 0 1em}
 
 
 /* ---------- Catálogo de productos (provisional) ---------- */
-.prods__hint{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--salvia-texto);margin:3rem 0 1rem}
+.prods__title{font-family:var(--serif);font-size:1.6rem;color:var(--arcilla);margin:3.5rem 0 1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font:inherit;font-size:.85rem;color:var(--tinta);background:transparent;border:1px solid rgba(46,38,34,.35);border-radius:2px;padding:.55rem .9rem;min-height:40px;cursor:pointer}
+.chip.is-on{background:var(--tinta);color:var(--lino);border-color:var(--tinta)}
+.prods__hint{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--salvia-texto);margin:1.6rem 0 1rem}
+.prod[hidden]{display:none}
 .prods{list-style:none;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 1.25rem 1rem;scroll-padding-inline:1.25rem;scrollbar-width:none}
 .prods::-webkit-scrollbar{display:none}
 .prod{scroll-snap-align:start;border-top:1px solid rgba(46,38,34,.25);padding-top:1rem}
@@ -319,7 +324,7 @@ p{margin:0 0 1em}
   .foot__claim,.foot__copy,.foot__addr{grid-column:1}
   .foot__links{grid-column:2;grid-row:2}
   .foot__social{grid-column:2;grid-row:1;justify-content:flex-end}
-  .prods{grid-auto-flow:row;grid-template-columns:repeat(6,1fr);overflow:visible;width:min(1180px,100% - 2.5rem);margin:0 auto;padding:0}
+  .prods{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);overflow:visible;width:min(1180px,100% - 2.5rem);margin:0 auto;padding:0}
   .prods__hint{display:none}
   .cita{padding:8rem 0}
 }

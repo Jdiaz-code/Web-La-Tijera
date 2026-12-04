@@ -73,3 +73,12 @@ if (loadMap) loadMap.addEventListener("click", () => {
   f.referrerPolicy = "no-referrer-when-downgrade";
   document.getElementById("map").replaceWith(f);
 });
+
+/* Filtro de productos por necesidad */
+const chips = document.querySelectorAll(".chip");
+chips.forEach(ch => ch.addEventListener("click", () => {
+  const f = ch.dataset.f;
+  chips.forEach(c => { const on = c === ch; c.classList.toggle("is-on", on); c.setAttribute("aria-pressed", on); });
+  document.querySelectorAll(".prod").forEach(p => { p.hidden = f !== "todos" && p.dataset.need !== f; });
+  const list = document.querySelector(".prods"); if (list) list.scrollLeft = 0;
+}));
