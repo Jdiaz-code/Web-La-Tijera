@@ -5,7 +5,7 @@
 const DATOS = {
   whatsapp: "34000000000",          // [PENDIENTE] móvil de WhatsApp con prefijo 34, sin espacios ni + (el 952 31 88 26 es fijo)
   mensajeWhatsapp: "¡Hola! Me gustaría pedir cita en La Tijera.",
-  instagram: "https://www.instagram.com/", // [PENDIENTE] enlace a su perfil
+  instagram: "https://www.instagram.com/la_tijera_biopeluqueria/",
   facebook: "https://www.facebook.com/",   // [PENDIENTE] enlace a su página
   mapaEmbed: "https://www.google.com/maps?q=Calle+Arganda+70,+29002+M%C3%A1laga&output=embed",
   maps: "https://www.google.com/maps?cid=16217639351109447756", // ficha de Google del salón

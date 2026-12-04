@@ -269,6 +269,18 @@ p{margin:0 0 1em}
   .patio__text{padding:0 8vw 4rem}
 }
 
+/* Huecos más cortos entre secciones del mismo fondo */
+.events{padding-bottom:1.5rem}
+.events + .products{padding-top:2.5rem}
+.gallery{padding-bottom:1.5rem}
+.gallery + .story{padding-top:3rem}
+
+/* Secretos del Agua */
+.sda{display:flex;gap:1.1rem;align-items:center;margin-top:1.8rem}
+.sda img{width:140px;flex:none;aspect-ratio:341/456;object-fit:cover}
+.sda p{margin:0;font-size:.95rem}
+.sda strong{font-weight:500}
+
 /* Portada en móvil: solo la foto con el nombre, centrada y entera, y el botón de cita */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media (max-width:699px){
