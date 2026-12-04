@@ -204,7 +204,7 @@ p{margin:0 0 1em}
 .prods::-webkit-scrollbar{display:none}
 .prod{scroll-snap-align:start;border-top:1px solid rgba(46,38,34,.25);padding-top:1rem}
 .prod__pic{background:var(--lino);aspect-ratio:4/5;display:grid;place-items:center;margin-bottom:1rem}
-.prod__pic svg{width:34%;fill:none;stroke:var(--arcilla);stroke-width:1.2}
+.prod__pic img{height:80%;width:auto;max-width:80%;object-fit:contain}
 .prod__cat{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--salvia-texto);margin:0 0 .3rem}
 .prod__name{font-size:1.35rem;margin:0 0 .4rem}
 .prod__desc{font-size:.92rem;line-height:1.5;margin:0 0 .5rem}

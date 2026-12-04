@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=7">
-<link rel="stylesheet" href="css/reservas.css?v=7">
+<link rel="stylesheet" href="css/styles.css?v=8">
+<link rel="stylesheet" href="css/reservas.css?v=8">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HairSalon","name":"BioPeluquería La Tijera","address":{"@type":"PostalAddress","addressLocality":"Málaga","addressRegion":"Andalucía","addressCountry":"ES","streetAddress":"Calle Arganda, 70","postalCode":"29002"},"telephone":"+34952318826","areaServed":"Huelin, Málaga","image":"img/hero.webp","description":"Peluquería natural en Huelin, Málaga: color con barros y óleos vegetales, corte, rizos, tratamientos y recogidos."}
 </script>
@@ -66,7 +66,7 @@
 <!-- 1. Portada -->
 <section class="hero" id="inicio">
   <picture>
-    <source media="(max-width: 699px)" srcset="img/hero-movil.webp?v=7" width="787" height="791">
+    <source media="(max-width: 699px)" srcset="img/hero-movil.webp?v=8" width="787" height="791">
     <img src="img/hero.webp" width="1400" height="1399" alt="BioPeluquería La Tijera: retrato en blanco y negro de una mujer con el pelo rizado" class="hero__img" fetchpriority="high">
   </picture>
   <div class="hero__veil"></div>
@@ -190,11 +190,6 @@
 
 <!-- 5. Productos (catálogo provisional, solo para mostrar) -->
 <section class="products" id="productos">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="bote0" viewBox="0 0 60 100"><rect x="14" y="26" width="32" height="68" rx="6"/><rect x="22" y="12" width="16" height="14"/><path d="M26 12V4h12"/></symbol>
-    <symbol id="bote1" viewBox="0 0 60 100"><rect x="8" y="46" width="44" height="46" rx="8"/><rect x="10" y="34" width="40" height="12" rx="2"/></symbol>
-    <symbol id="bote2" viewBox="0 0 60 100"><path d="M20 30h20l4 10v50a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V40z"/><rect x="24" y="16" width="12" height="14"/><path d="M27 16V6h6v10"/></symbol>
-  </svg>
   <div class="wrap products__grid">
     <figure class="products__photo reveal">
       <img src="img/estanteria.webp" width="1200" height="900" alt="Estantería de productos naturales y espejos en arco en el salón" loading="lazy">
@@ -214,105 +209,105 @@
   </div>
   <ul class="prods" tabindex="0" role="region" aria-label="Productos del salón">
       <li class="prod" data-need="seco">
-        <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote0"/></svg></div>
+        <div class="prod__pic"><img src="img/productos/nutriente.webp" alt="Champú Nutriente, de Secretos del Agua" width="83" height="260" loading="lazy" decoding="async"></div>
         <p class="prod__cat">Champú</p>
         <h3 class="prod__name">Champú Nutriente</h3>
         <p class="prod__desc">Limpia sin resecar el pelo seco o castigado.</p>
         <p class="prod__price">16,80 €</p>
       </li>
       <li class="prod" data-need="seco">
-        <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote1"/></svg></div>
+        <div class="prod__pic"><img src="img/productos/lluvia.webp" alt="Agua de Lluvia, de Secretos del Agua" width="84" height="260" loading="lazy" decoding="async"></div>
         <p class="prod__cat">Acondicionador</p>
         <h3 class="prod__name">Agua de Lluvia</h3>
         <p class="prod__desc">Hidrata y deja el pelo suave y fácil de peinar.</p>
         <p class="prod__price">22,80 €</p>
       </li>
       <li class="prod" data-need="fino">
-        <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote1"/></svg></div>
+        <div class="prod__pic"><img src="img/productos/tierra.webp" alt="Agua de Tierra, de Secretos del Agua" width="83" height="260" loading="lazy" decoding="async"></div>
         <p class="prod__cat">Acondicionador</p>
         <h3 class="prod__name">Agua de Tierra</h3>
         <p class="prod__desc">Cuida sin apelmazar. Ideal si te falta volumen.</p>
         <p class="prod__price">22,80 €</p>
       </li>
       <li class="prod" data-need="graso">
-        <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote0"/></svg></div>
+        <div class="prod__pic"><img src="img/productos/purificante.webp" alt="Champú Purificante, de Secretos del Agua" width="83" height="260" loading="lazy" decoding="async"></div>
         <p class="prod__cat">Champú</p>
         <h3 class="prod__name">Champú Purificante</h3>
         <p class="prod__desc">Equilibra la raíz grasa para que aguante más días limpia.</p>
         <p class="prod__price">16,80 €</p>
       </li>
       <li class="prod" data-need="graso">
-        <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote2"/></svg></div>
+        <div class="prod__pic"><img src="img/productos/prelavado.webp" alt="Gel Pre-Lavado Purificante, de Secretos del Agua" width="98" height="260" loading="lazy" decoding="async"></div>
         <p class="prod__cat">Antes del champú</p>
         <h3 class="prod__name">Gel Pre-Lavado Purificante</h3>
         <p class="prod__desc">Limpieza a fondo del cuero cabelludo, una vez a la semana.</p>
         <p class="prod__price">18,80 €</p>
       </li>
       <li class="prod" data-need="caida">
-        <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote0"/></svg></div>
+        <div class="prod__pic"><img src="img/productos/fuerza.webp" alt="Champú Fuerza, de Secretos del Agua" width="83" height="260" loading="lazy" decoding="async"></div>
         <p class="prod__cat">Champú</p>
         <h3 class="prod__name">Champú Fuerza</h3>
         <p class="prod__desc">Para el pelo que se cae o se nota más débil.</p>
         <p class="prod__price">16,80 €</p>
       </li>
       <li class="prod" data-need="caida">
-        <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote1"/></svg></div>
+        <div class="prod__pic"><img src="img/productos/restfuerza.webp" alt="Restaurador Fuerza, de Secretos del Agua" width="83" height="260" loading="lazy" decoding="async"></div>
         <p class="prod__cat">Acondicionador</p>
         <h3 class="prod__name">Restaurador Fuerza</h3>
         <p class="prod__desc">Acompaña al champú para fortalecer desde la raíz.</p>
         <p class="prod__price">25,80 €</p>
       </li>
       <li class="prod" data-need="sensible">
-        <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote0"/></svg></div>
+        <div class="prod__pic"><img src="img/productos/sensitivo.webp" alt="Champú Sensitivo, de Secretos del Agua" width="83" height="260" loading="lazy" decoding="async"></div>
         <p class="prod__cat">Champú</p>
         <h3 class="prod__name">Champú Sensitivo</h3>
         <p class="prod__desc">Suave para el cuero cabelludo que pica o se irrita.</p>
         <p class="prod__price">16,80 €</p>
       </li>
       <li class="prod" data-need="sensible">
-        <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote2"/></svg></div>
+        <div class="prod__pic"><img src="img/productos/musgo.webp" alt="Agua de Musgo Capilar, de Secretos del Agua" width="95" height="260" loading="lazy" decoding="async"></div>
         <p class="prod__cat">Sérum</p>
         <h3 class="prod__name">Agua de Musgo Capilar</h3>
         <p class="prod__desc">Calma el cuero cabelludo sensible entre lavados.</p>
         <p class="prod__price">58,80 €</p>
       </li>
       <li class="prod" data-need="rizos">
-        <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote2"/></svg></div>
+        <div class="prod__pic"><img src="img/productos/leavein.webp" alt="Pro Leave In Curly, de Secretos del Agua" width="98" height="260" loading="lazy" decoding="async"></div>
         <p class="prod__cat">Sin aclarado</p>
         <h3 class="prod__name">Pro Leave In Curly</h3>
         <p class="prod__desc">Hidrata y prepara el rizo antes de definirlo.</p>
         <p class="prod__price">28,80 €</p>
       </li>
       <li class="prod" data-need="rizos">
-        <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote1"/></svg></div>
+        <div class="prod__pic"><img src="img/productos/biofijador.webp" alt="Biofijador Medio, de Secretos del Agua" width="81" height="260" loading="lazy" decoding="async"></div>
         <p class="prod__cat">Gel fijador</p>
         <h3 class="prod__name">Biofijador Medio</h3>
         <p class="prod__desc">Define el rizo con un acabado natural, sin acartonar.</p>
         <p class="prod__price">22,80 €</p>
       </li>
       <li class="prod" data-need="danado">
-        <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote1"/></svg></div>
+        <div class="prod__pic"><img src="img/productos/biolaminar.webp" alt="Restaurador Biolaminar, de Secretos del Agua" width="83" height="260" loading="lazy" decoding="async"></div>
         <p class="prod__cat">Acondicionador</p>
         <h3 class="prod__name">Restaurador Biolaminar</h3>
         <p class="prod__desc">Repara el pelo teñido o dañado.</p>
         <p class="prod__price">22,80 €</p>
       </li>
       <li class="prod" data-need="danado">
-        <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote2"/></svg></div>
+        <div class="prod__pic"><img src="img/productos/longevity.webp" alt="Sérum Longevity Biolaminar, de Secretos del Agua" width="154" height="260" loading="lazy" decoding="async"></div>
         <p class="prod__cat">Sérum</p>
         <h3 class="prod__name">Sérum Longevity Biolaminar</h3>
         <p class="prod__desc">Controla el encrespamiento y aporta brillo.</p>
         <p class="prod__price">26,80 €</p>
       </li>
       <li class="prod" data-need="danado">
-        <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote2"/></svg></div>
+        <div class="prod__pic"><img src="img/productos/sellador.webp" alt="Sellador Biolaminar, de Secretos del Agua" width="99" height="260" loading="lazy" decoding="async"></div>
         <p class="prod__cat">Protector de calor</p>
         <h3 class="prod__name">Sellador Biolaminar</h3>
         <p class="prod__desc">Antes del secador o la plancha.</p>
         <p class="prod__price">30,80 €</p>
       </li>
       <li class="prod" data-need="seco">
-        <div class="prod__pic"><svg viewBox="0 0 60 100" aria-hidden="true"><use href="#bote2"/></svg></div>
+        <div class="prod__pic"><img src="img/productos/oro.webp" alt="Oro Líquido Capilar, de Secretos del Agua" width="97" height="260" loading="lazy" decoding="async"></div>
         <p class="prod__cat">Aceite</p>
         <h3 class="prod__name">Oro Líquido Capilar</h3>
         <p class="prod__desc">Unas gotas en medios y puntas para dar brillo.</p>
@@ -436,7 +431,7 @@
   </a>
 </div>
 
-<script src="js/main.js?v=7"></script>
-<script src="js/reservas.js?v=7"></script>
+<script src="js/main.js?v=8"></script>
+<script src="js/reservas.js?v=8"></script>
 </body>
 </html>
