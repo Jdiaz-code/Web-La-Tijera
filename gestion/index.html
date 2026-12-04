@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="gestion.css">
+<link rel="stylesheet" href="gestion.css?v=2">
 </head>
 <body>
 
@@ -113,8 +113,31 @@
   </form>
 </dialog>
 
+<!-- Proponer otra hora -->
+<dialog class="hoja" id="d-propuesta" aria-labelledby="d-prop-t">
+  <p class="hoja__t" id="d-prop-t" tabindex="-1" autofocus>Proponer otra hora</p>
+  <div class="p-paso1">
+    <p class="p-pidio"></p>
+    <label>Día<input type="date" name="pfecha"></label>
+    <p class="p-lbl">Horas libres</p>
+    <div class="p-horas"></div>
+    <p class="p-lbl">Vas a proponer</p>
+    <ul class="p-elegidas"></ul>
+    <div class="hoja__acciones">
+      <button type="button" class="btn btn--line" data-cerrar>Cancelar</button>
+      <button type="button" class="btn" data-enviar disabled>Preparar mensaje</button>
+    </div>
+  </div>
+  <div class="p-paso2" hidden>
+    <p>Guardado. Las horas propuestas quedan reservadas hasta que te conteste.</p>
+    <p class="p-msg"></p>
+    <a class="btn btn--wa btn--full p-wa" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <button type="button" class="btn btn--quiet btn--full" data-cerrar>Hecho</button>
+  </div>
+</dialog>
+
 <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
-<script src="gestion.js"></script>
+<script src="gestion.js?v=2"></script>
 </body>
 </html>

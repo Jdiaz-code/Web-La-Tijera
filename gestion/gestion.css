@@ -106,6 +106,7 @@ input:focus,select:focus{outline:none;border-color:var(--arcilla);box-shadow:0 0
 .hoja{width:100%;max-width:34rem;margin:auto auto 0;padding:1.3rem 1.1rem calc(1.3rem + env(safe-area-inset-bottom));
   border:0;border-radius:2px 2px 0 0;background:var(--lino);color:var(--tinta);max-height:92vh;overflow:auto}
 .hoja::backdrop{background:rgba(46,38,34,.45)}
+.hoja__t:focus{outline:none}
 .hoja__t{font-family:var(--serif);font-size:1.7rem;color:var(--arcilla);margin:0 0 1rem}
 .hoja__acciones{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.5rem}
 .fila{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
@@ -122,3 +123,19 @@ input:focus,select:focus{outline:none;border-color:var(--arcilla);box-shadow:0 0
 @media (min-width:700px){
   .hoja{margin:auto;border-radius:2px}
 }
+
+/* Proponer otra hora */
+.sep{margin:1.2rem 0 .2rem;font-size:.85rem;font-weight:500;color:var(--salvia-texto)}
+.p-pidio{margin:0 0 1rem;padding:.6rem .75rem;background:var(--arena);font-size:.95rem}
+.p-lbl{margin:.2rem 0 .5rem;font-size:.9rem}
+.p-horas{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-bottom:1rem}
+.chip{min-height:44px;border:1px solid rgba(46,38,34,.25);border-radius:2px;background:var(--blanco);font-weight:400;cursor:pointer}
+.chip.is-on{background:var(--arcilla);border-color:var(--arcilla);color:var(--blanco)}
+.vacio--sm{grid-column:1/-1;padding:1rem;font-size:.9rem}
+.p-elegidas{list-style:none;margin:0 0 1rem;padding:0}
+.p-elegidas li span{display:block}
+.p-elegidas li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.3rem 0;border-bottom:1px dashed rgba(46,38,34,.2)}
+.p-elegidas li span::first-letter{text-transform:uppercase}
+.p-ayuda{color:var(--salvia-texto);font-size:.9rem}
+.p-msg{margin:0 0 1rem;padding:.75rem;background:var(--blanco);border-left:3px solid var(--salvia);white-space:pre-line;font-size:.95rem}
+.p-paso2 .btn{margin-top:.5rem}

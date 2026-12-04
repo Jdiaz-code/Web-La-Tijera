@@ -12,6 +12,10 @@
     clave: "sb_publishable_C2OC6wzCijAR2vSKIKHhPg_wZqdHTbW",
   };
   const NEGOCIO = "La Tijera";
+  const FIRMA = "María, de La Tijera";
+  // [PENDIENTE] mismo horario que en js/reservas.js (0 = domingo). null = cerrado.
+  const HORARIO = { 0: null, 1: ["10:00", "15:00"], 2: ["10:00", "15:00"], 3: ["10:00", "15:00"], 4: ["10:00", "15:00"], 5: ["10:00", "18:30"], 6: null };
+  const PASO_MIN = 30;
   // [PENDIENTE] mismos servicios que en js/reservas.js
   const SERVICIOS = [
     ["Corte", 45], ["Color natural", 120], ["Mechas o balayage", 180],
@@ -39,10 +43,15 @@
   const primerNombre = n => String(n || "").trim().split(/\s+/)[0];
 
   const MENSAJES = {
-    confirmada: s => `Hola, ${primerNombre(s.nombre)}. Te confirmamos tu cita en ${NEGOCIO} el ${fechaLarga(s.fecha)} a las ${hhmm(s.hora)} (${s.servicio}). ¡Te esperamos! Si al final no puedes venir, avísanos por aquí.`,
-    rechazada: s => `Hola, ${primerNombre(s.nombre)}. Sentimos no poder darte cita el ${fechaLarga(s.fecha)} a las ${hhmm(s.hora)}. ¿Te viene bien otro día u otra hora? Dinos y te buscamos un hueco.`,
-    cancelada: s => `Hola, ${primerNombre(s.nombre)}. Tenemos que cambiar tu cita del ${fechaLarga(s.fecha)} a las ${hhmm(s.hora)}. ¿Te viene bien que busquemos otra hora?`
+    confirmada: s => `Hola, ${primerNombre(s.nombre)}. Te confirmamos tu cita en ${NEGOCIO} el ${fechaLarga(s.fecha)} a las ${hhmm(s.hora)} (${s.servicio}). ¡Te esperamos! Si al final no puedes venir, avísanos por aquí.\n${FIRMA}`,
+    rechazada: s => `Hola, ${primerNombre(s.nombre)}. Sentimos no poder darte cita el ${fechaLarga(s.fecha)} a las ${hhmm(s.hora)}. ¿Te viene bien otro día u otra hora? Dinos y te buscamos un hueco.\n${FIRMA}`,
+    cancelada: s => `Hola, ${primerNombre(s.nombre)}. Tenemos que cambiar tu cita del ${fechaLarga(s.fecha)} a las ${hhmm(s.hora)}. ¿Te viene bien que busquemos otra hora?\n${FIRMA}`,
+    propuesta: (s, alts) => {
+      const op = alts.map(a => `el ${fechaLarga(a.fecha)} a las ${a.hora}`);
+      return `Hola, ${primerNombre(s.nombre)}. El ${fechaLarga(s.fecha)} a las ${hhmm(s.hora)} no tenemos hueco, lo siento. ¿Te viene bien ${op.join(" o ")}? Contéstanos por aquí y te la dejamos confirmada.\n${FIRMA}`;
+    }
   };
+  const esPropuesta = s => s.estado === "pendiente" && s.origen === "salon";
 
   function toast(txt) {
     const t = $("#toast"); t.textContent = txt; t.hidden = false;
@@ -78,7 +87,7 @@
   /* Modo prueba: sin Supabase, con citas de ejemplo que no se guardan */
   const DEMO = !SUPABASE.url || !SUPABASE.clave;
   const demoDb = (() => {
-    const d = n => { const x = new Date(); x.setDate(x.getDate() + n); return iso(x); };
+    const d = n => { const x = new Date(); x.setDate(x.getDate() + n); while (!HORARIO[x.getDay()]) x.setDate(x.getDate() + 1); return iso(x); };
     let n = 0; const id = () => "demo-" + (++n);
     return [
       { id: id(), servicio: "Color natural", minutos: 120, fecha: d(1), hora: "10:00:00", nombre: "Lucía Pérez", telefono: "600112233", nota: "Tengo el pelo muy fino", estado: "pendiente", origen: "web" },
@@ -139,12 +148,14 @@
     const nota = s.nota ? `<p class="t__nota">${esc(s.nota)}</p>` : "";
     const cuando = contexto === "agenda" ? "" : `<p class="t__fecha">${esc(fechaLarga(s.fecha))}</p>`;
     let acciones = "";
-    if (s.estado === "pendiente") {
-      acciones = `<div class="t__acc"><button class="btn btn--sm" data-acc="confirmada" data-id="${s.id}">Confirmar</button><button class="btn btn--line btn--sm" data-acc="rechazada" data-id="${s.id}">Rechazar</button></div>`;
+    if (esPropuesta(s)) {
+      acciones = `<div class="t__acc"><button class="btn btn--sm" data-acc="confirmada" data-id="${s.id}">Ha dicho que sí</button><button class="btn btn--line btn--sm" data-acc="quitar" data-id="${s.id}">Ha dicho que no</button></div>`;
+    } else if (s.estado === "pendiente") {
+      acciones = `<div class="t__acc"><button class="btn btn--sm" data-acc="confirmada" data-id="${s.id}">Confirmar</button><button class="btn btn--line btn--sm" data-acc="proponer" data-id="${s.id}">Proponer otra hora</button><button class="btn btn--quiet btn--sm" data-acc="rechazada" data-id="${s.id}">Rechazar</button></div>`;
     } else if (s.estado === "confirmada" || s.estado === "bloqueo") {
       acciones = `<div class="t__acc"><button class="btn btn--quiet btn--sm" data-acc="${s.estado === "bloqueo" ? "quitar" : "cancelada"}" data-id="${s.id}">${s.estado === "bloqueo" ? "Quitar bloqueo" : "Anular cita"}</button></div>`;
     }
-    const etiqueta = { pendiente: "Pendiente", confirmada: "Confirmada", rechazada: "Rechazada", cancelada: "Anulada", bloqueo: "Bloqueado" }[s.estado];
+    const etiqueta = esPropuesta(s) ? "Propuesta" : { pendiente: "Pendiente", confirmada: "Confirmada", rechazada: "Rechazada", cancelada: "Anulada", bloqueo: "Bloqueado" }[s.estado];
     if (s.estado === "bloqueo") {
       return `<article class="t t--bloqueo" id="c-${s.id}">
         <p class="t__hora">${hhmm(s.hora)}<span>–${finHora(s.hora, s.minutos)}</span></p>
@@ -155,7 +166,7 @@
       <div class="t__cuerpo">
         ${cuando}
         <p class="t__nombre">${esc(s.nombre)} <span class="estado estado--${s.estado}">${etiqueta}</span></p>
-        <p class="t__serv">${esc(s.servicio)}${s.origen === "salon" ? " · apuntada en el salón" : ""}</p>
+        <p class="t__serv">${esc(s.servicio)}${esPropuesta(s) ? " · esperando su respuesta" : s.origen === "salon" ? " · apuntada en el salón" : ""}</p>
         ${tel ? `<p class="t__tel">${tel}</p>` : ""}
         ${nota}
         ${acciones}
@@ -165,11 +176,13 @@
 
   function pintar() {
     const ahora = hoy();
-    const pend = citas.filter(c => c.estado === "pendiente" && c.fecha >= ahora);
+    const pend = citas.filter(c => c.estado === "pendiente" && c.fecha >= ahora && !esPropuesta(c));
+    const props = citas.filter(c => esPropuesta(c) && c.fecha >= ahora);
     // Solicitudes
     $("#sol-sub").textContent = pend.length ? `${pend.length} por contestar` : "";
-    $("#sol-lista").innerHTML = pend.length ? pend.map(s => tarjeta(s, "sol")).join("")
-      : `<p class="vacio">No hay solicitudes nuevas.<br>Cuando alguien pida cita en la web, aparecerá aquí.</p>`;
+    $("#sol-lista").innerHTML = (pend.length ? pend.map(s => tarjeta(s, "sol")).join("")
+      : `<p class="vacio">No hay solicitudes nuevas.<br>Cuando alguien pida cita en la web, aparecerá aquí.</p>`)
+      + (props.length ? `<p class="sep">Esperando respuesta de la clienta</p>` + props.map(s => tarjeta(s, "sol")).join("") : "");
     const b = $("#badge"); b.textContent = pend.length; b.hidden = !pend.length;
     document.title = (pend.length ? `(${pend.length}) ` : "") + "La Tijera · Citas";
     if (navigator.setAppBadge) (pend.length ? navigator.setAppBadge(pend.length) : navigator.clearAppBadge()).catch(() => {});
@@ -200,11 +213,20 @@
     const caja = b.closest(".t");
     caja.querySelectorAll("[data-acc]").forEach(x => { x.disabled = true; });
     try {
+      if (acc === "proponer") { caja.querySelectorAll("[data-acc]").forEach(x => { x.disabled = false; }); return abrirPropuesta(s); }
       if (acc === "quitar") {
         await api(`solicitudes?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
-        citas = citas.filter(c => c.id !== id); pintar(); toast("Bloqueo quitado"); return;
+        citas = citas.filter(c => c.id !== id); pintar(); toast(s.estado === "bloqueo" ? "Bloqueo quitado" : "Propuesta quitada"); return;
       }
+      const eraPropuesta = esPropuesta(s);
       const nuevo = await cambiarEstado(id, acc);
+      if (eraPropuesta && acc === "confirmada") {
+        // libera las otras horas que se le propusieron a la misma clienta
+        const otras = citas.filter(c => c.id !== id && esPropuesta(c) && c.telefono === s.telefono);
+        for (const o of otras) { await api(`solicitudes?id=eq.${encodeURIComponent(o.id)}`, { method: "DELETE" }); }
+        citas = citas.filter(c => !otras.includes(c));
+        otras.forEach(o => { const el = document.getElementById(`c-${o.id}`); if (el) el.remove(); });
+      }
       const texto = { confirmada: "Cita confirmada", rechazada: "Solicitud rechazada", cancelada: "Cita anulada" }[acc];
       // Mostrar el aviso por WhatsApp en la misma tarjeta (abrirlo solo con un toque, así el móvil no lo bloquea)
       caja.querySelector(".t__acc").remove();
@@ -229,6 +251,89 @@
     const b = e.target.closest(".dia"); if (!b) return;
     diaSel = b.dataset.fecha; pintar();
   });
+
+  /* ---------- Proponer otra hora ---------- */
+  const dp = $("#d-propuesta");
+  let prop = null; // { s, alts: [{fecha, hora}] }
+  const aMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+  function horasLibres(fecha, min, excluirId) {
+    const h = HORARIO[deIso(fecha).getDay()]; if (!h) return [];
+    const ocup = citas.filter(c => c.fecha === fecha && c.id !== excluirId && ["pendiente", "confirmada", "bloqueo"].includes(c.estado))
+      .map(c => [aMin(hhmm(c.hora)), aMin(hhmm(c.hora)) + c.minutos]);
+    const ahora = new Date(), esHoy = fecha === hoy(), lim = ahora.getHours() * 60 + ahora.getMinutes() + 60;
+    const out = [];
+    for (let t = aMin(h[0]); t + min <= aMin(h[1]); t += PASO_MIN) {
+      if (esHoy && t < lim) continue;
+      if (!ocup.some(([a, b]) => t < b && t + min > a)) out.push(`${pad(Math.floor(t / 60))}:${pad(t % 60)}`);
+    }
+    return out;
+  }
+  function pintarPropuesta() {
+    const f = dp.querySelector("[name=pfecha]").value;
+    const libres = f ? horasLibres(f, prop.s.minutos, prop.s.id).filter(h => !(f === prop.s.fecha && h === hhmm(prop.s.hora))) : [];
+    const cerrado = f && !HORARIO[deIso(f).getDay()];
+    dp.querySelector(".p-horas").innerHTML = !f ? "" : cerrado ? `<p class="vacio vacio--sm">Ese día está cerrado.</p>`
+      : libres.length ? libres.map(h => { const on = prop.alts.some(a => a.fecha === f && a.hora === h); return `<button type="button" class="chip${on ? " is-on" : ""}" data-h="${h}" aria-pressed="${on}">${h}</button>`; }).join("")
+      : `<p class="vacio vacio--sm">No queda hueco de ${prop.s.minutos} min ese día.</p>`;
+    dp.querySelector(".p-elegidas").innerHTML = prop.alts.length
+      ? prop.alts.map((a, i) => `<li><span>${esc(fechaLarga(a.fecha))} a las ${a.hora}</span> <button type="button" class="btn btn--quiet btn--sm" data-quitar="${i}">quitar</button></li>`).join("")
+      : `<li class="p-ayuda">Elige un día y una hora. Puedes proponer hasta 2.</li>`;
+    dp.querySelector("[data-enviar]").disabled = !prop.alts.length;
+  }
+  function abrirPropuesta(s) {
+    prop = { s, alts: [] };
+    dp.querySelector(".p-paso1").hidden = false; dp.querySelector(".p-paso2").hidden = true;
+    dp.querySelector(".p-pidio").textContent = `${s.nombre} pidió ${s.servicio.toLowerCase()} (${s.minutos} min) el ${fechaLarga(s.fecha)} a las ${hhmm(s.hora)}.`;
+    const fi = dp.querySelector("[name=pfecha]"); fi.min = hoy();
+    // empieza en el día que pidió (o el siguiente con hueco)
+    let f = s.fecha < hoy() ? hoy() : s.fecha;
+    for (let i = 0; i < 30 && !horasLibres(f, s.minutos, s.id).length; i++) { const d = deIso(f); d.setDate(d.getDate() + 1); f = iso(d); }
+    fi.value = f;
+    pintarPropuesta(); dp.showModal();
+  }
+  dp.querySelector("[name=pfecha]").addEventListener("change", pintarPropuesta);
+  dp.addEventListener("click", async e => {
+    const c = e.target.closest(".chip");
+    if (c) {
+      const f = dp.querySelector("[name=pfecha]").value, h = c.dataset.h;
+      const i = prop.alts.findIndex(a => a.fecha === f && a.hora === h);
+      if (i > -1) prop.alts.splice(i, 1);
+      else if (prop.alts.length < 2) prop.alts.push({ fecha: f, hora: h });
+      else toast("Máximo 2 propuestas");
+      prop.alts.sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+      return pintarPropuesta();
+    }
+    const q = e.target.closest("[data-quitar]");
+    if (q) { prop.alts.splice(Number(q.dataset.quitar), 1); return pintarPropuesta(); }
+    if (e.target.closest("[data-cerrar]")) { dp.close(); pintar(); return; }
+    const env = e.target.closest("[data-enviar]");
+    if (env) {
+      env.disabled = true;
+      try {
+        const s = prop.s;
+        const nuevas = [];
+        for (const a of prop.alts) {
+          const [n] = await api("solicitudes", { method: "POST", body: JSON.stringify({
+            servicio: s.servicio, minutos: s.minutos, fecha: a.fecha, hora: a.hora, nombre: s.nombre, telefono: s.telefono,
+            nota: `Propuesta a cambio del ${fechaLarga(s.fecha)} a las ${hhmm(s.hora)}`, estado: "pendiente", origen: "salon" }) });
+          nuevas.push(n);
+        }
+        await cambiarEstado(s.id, "rechazada");
+        citas.push(...nuevas); citas.sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+        const msg = MENSAJES.propuesta(s, prop.alts);
+        dp.querySelector(".p-msg").textContent = msg;
+        const wa = dp.querySelector(".p-wa");
+        if (s.telefono) { wa.href = waLink(s.telefono, msg); wa.hidden = false; } else wa.hidden = true;
+        dp.querySelector(".p-paso1").hidden = true; dp.querySelector(".p-paso2").hidden = false;
+      } catch (ex) {
+        if (ex.message === "sin-sesion") { dp.close(); return mostrarLogin(); }
+        env.disabled = false;
+        toast(/ocupada/i.test(ex.message) ? "Alguna de esas horas se acaba de ocupar. Elige otra." : "No se ha podido guardar. Prueba otra vez.");
+        pintarPropuesta();
+      }
+    }
+  });
+  dp.addEventListener("close", () => pintar());
 
   /* ---------- Navegación ---------- */
   function ir(vista) {

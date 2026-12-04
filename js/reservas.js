@@ -11,8 +11,8 @@
 
   /* ---------- Ajustes (lo único que hay que tocar) ---------- */
   const SUPABASE = {
-    url: "",   // [PENDIENTE] Project URL, por ejemplo https://xxxx.supabase.co
-    clave: ""  // [PENDIENTE] clave "anon" o "publishable" (es pública, puede ir aquí)
+    url: "https://gbybatighiizjnylupxu.supabase.co",
+    clave: "sb_publishable_C2OC6wzCijAR2vSKIKHhPg_wZqdHTbW",
   };
 
   // [PENDIENTE] servicios y duración real (en minutos)
