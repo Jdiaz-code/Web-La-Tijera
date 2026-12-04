@@ -19,14 +19,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=12">
+<link rel="stylesheet" href="css/styles.css?v=13">
 <link rel="stylesheet" href="css/reservas.css?v=11">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HairSalon","name":"BioPeluquería La Tijera","address":{"@type":"PostalAddress","addressLocality":"Málaga","addressRegion":"Andalucía","addressCountry":"ES","streetAddress":"Calle Arganda, 70","postalCode":"29002"},"telephone":"+34952318826","areaServed":"Huelin, Málaga","image":"img/hero.webp","description":"Peluquería natural en Huelin, Málaga: color con barros y óleos vegetales, corte, rizos, tratamientos y recogidos."}
 </script>
 </head>
 <body>
-<a href="#historia" class="skip">Saltar al contenido</a>
+<a href="#servicios" class="skip">Saltar al contenido</a>
 
 <!-- Cabecera -->
 <header class="top" id="top">
@@ -35,10 +35,11 @@
     <span class="brand__name">La Tijera</span>
   </a>
   <nav class="nav" aria-label="Principal">
-    <a href="#historia">Historia</a>
     <a href="#servicios">Servicios</a>
+    <a href="#eventos">Bodas</a>
     <a href="#productos">Productos</a>
     <a href="#trabajos">Trabajos</a>
+    <a href="#historia">Historia</a>
     <a href="#visitanos">Visítanos</a>
     <a href="#cita" class="btn btn--line">Pide cita</a>
   </nav>
@@ -50,11 +51,12 @@
 <!-- Menú móvil -->
 <div class="menu" id="menu" hidden>
   <nav aria-label="Menú móvil">
-    <a href="#historia">Nuestra historia</a>
     <a href="#servicios">Servicios</a>
     <a href="#distingue">Lo que nos distingue</a>
+    <a href="#eventos">Bodas y eventos</a>
     <a href="#productos">Productos</a>
     <a href="#trabajos">Trabajos</a>
+    <a href="#historia">Nuestra historia</a>
     <a href="#cita">Pide cita</a>
     <a href="#visitanos">Visítanos</a>
   </nav>
@@ -76,31 +78,9 @@
     <p class="hero__text">La peluquería de tu barrio, con el cariño de siempre y productos que respetan tu pelo.</p>
     <a href="#cita" class="btn btn--light">Pide tu cita</a>
   </div>
-  <a href="#historia" class="hero__scroll" aria-label="Bajar">
+  <a href="#servicios" class="hero__scroll" aria-label="Bajar">
     <span></span>
   </a>
-</section>
-
-<!-- 2. Historia -->
-<section class="story" id="historia">
-  <div class="wrap story__grid">
-    <div class="story__text reveal">
-      <p class="eyebrow">Nuestra historia</p>
-      <h2>Una tijera,<br><em>dos generaciones</em></h2>
-      <p>Durante años, en Huelin todo el mundo conocía <strong>La Tijera</strong>: la tienda de ropa de mi madre. Allí la tijera cortaba telas, arreglaba bajos y vestía a medio barrio.</p>
-      <p>Yo crecí entre esas telas con un sueño: tener mi propia peluquería. Me costó muchos años y mucho esfuerzo, pero lo conseguí.</p>
-      <p>Cuando llegó el momento de ponerle nombre, no hubo dudas. <em>La Tijera</em> sigue en el barrio, ahora cortando pelo, y lleva dentro la historia de mi madre.</p>
-      <p class="signature">— <span class="pending">[Nombre de la dueña]</span></p>
-    </div>
-    <figure class="story__photo reveal">
-      <img src="img/local.webp" width="720" height="1280" alt="Interior del salón La Tijera, con suelo de madera y espejos en arco" loading="lazy">
-      <figcaption>Nuestro salón en Huelin</figcaption>
-    </figure>
-  </div>
-  <div class="stitch" aria-hidden="true">
-    <svg viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 20 Q100 2 200 20 T400 20" /></svg>
-    <span class="stitch__icon"><svg viewBox="0 0 32 32"><circle cx="8" cy="24" r="4"/><circle cx="24" cy="24" r="4"/><path d="M11 21 L26 4 M21 21 L6 4"/></svg></span>
-  </div>
 </section>
 
 <!-- 3. Servicios -->
@@ -186,6 +166,25 @@
     </article>
   </div>
   <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+</section>
+
+<!-- Eventos a domicilio -->
+<section class="events" id="eventos">
+  <div class="wrap events__grid">
+    <figure class="events__photo reveal">
+      <img src="img/boda.webp" width="765" height="1020" alt="Recogido de novia con trenzas y flores de paniculata" loading="lazy">
+    </figure>
+    <div class="events__text reveal">
+      <p class="eyebrow">Bodas y eventos</p>
+      <h2>Vamos a ti<br><em>el día importante</em></h2>
+      <p>Peinamos a domicilio para bodas, comuniones y cualquier celebración: a la novia, a la madrina y a quien haga falta. Llegamos con todo lo necesario para que tú solo tengas que disfrutar.</p>
+      <p><span class="pending">[PENDIENTE: precios, zona a la que nos desplazamos y si incluye prueba previa]</span></p>
+      <div class="events__actions">
+        <a href="#" class="btn btn--dark js-wa">Cuéntanos tu evento</a>
+        <a href="tel:+34952318826" class="btn btn--line">Llamar</a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- 5. Productos (catálogo provisional, solo para mostrar) -->
@@ -339,6 +338,37 @@
       <img src="img/ondas.webp" width="900" height="900" alt="Melena con ondas en tonos dorados" loading="lazy">
     </div>
     <p class="gallery__more reveal"><a href="#" class="link js-insta">Ver más trabajos en Instagram</a></p>
+  </div>
+</section>
+
+<!-- 2. Historia -->
+<section class="story" id="historia">
+  <div class="wrap story__grid">
+    <div class="story__text reveal">
+      <p class="eyebrow">Nuestra historia</p>
+      <h2>Una tijera,<br><em>dos generaciones</em></h2>
+      <p>Durante años, en Huelin todo el mundo conocía <strong>La Tijera</strong>: la tienda de ropa de mi madre. Allí la tijera cortaba telas, arreglaba bajos y vestía a medio barrio.</p>
+      <p>Yo crecí entre esas telas con un sueño: tener mi propia peluquería. Me costó muchos años y mucho esfuerzo, pero lo conseguí.</p>
+      <p>Cuando llegó el momento de ponerle nombre, no hubo dudas. <em>La Tijera</em> sigue en el barrio, ahora cortando pelo, y lleva dentro la historia de mi madre.</p>
+      <p class="signature">— <span class="pending">[Nombre de la dueña]</span></p>
+    </div>
+    <figure class="story__photo reveal">
+      <img src="img/salon.webp" width="765" height="1020" alt="El salón La Tijera: sillones negros, espejos en arco y suelo de madera" loading="lazy">
+      <figcaption>Nuestro salón en Huelin</figcaption>
+    </figure>
+  </div>
+  <div class="stitch" aria-hidden="true">
+    <svg viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 20 Q100 2 200 20 T400 20" /></svg>
+    <span class="stitch__icon"><svg viewBox="0 0 32 32"><circle cx="8" cy="24" r="4"/><circle cx="24" cy="24" r="4"/><path d="M11 21 L26 4 M21 21 L6 4"/></svg></span>
+  </div>
+</section>
+
+<!-- Patio -->
+<section class="patio" aria-label="Nuestro patio">
+  <img src="img/patio.webp" width="800" height="1067" alt="Patio del salón con sillones de madera, cojines y un jazmín en flor" loading="lazy">
+  <div class="patio__text">
+    <p class="eyebrow eyebrow--light">Nuestro patio</p>
+    <p class="patio__line">Un rincón con jazmín<br><em>para que te tomes tu tiempo</em></p>
   </div>
 </section>
 

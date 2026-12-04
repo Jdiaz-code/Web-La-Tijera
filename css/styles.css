@@ -249,6 +249,26 @@ p{margin:0 0 1em}
   .reveal{opacity:1;transform:none}
 }
 
+/* Bodas y eventos a domicilio */
+.events{padding:5.5rem 0;background:var(--arena)}
+.events__grid{display:grid;gap:2.5rem}
+.events__photo{margin:0}
+.events__photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.events__text p{max-width:34em}
+.events__actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+
+/* Patio */
+.patio{position:relative;color:var(--blanco);overflow:hidden}
+.patio img{display:block;width:100%;height:88svh;min-height:480px;object-fit:cover}
+.patio::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,22,18,0) 45%,rgba(30,22,18,.7) 100%)}
+.patio__text{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 1.5rem 2.8rem}
+.patio__line{font-family:var(--serif);font-size:clamp(1.9rem,7vw,3rem);font-weight:300;line-height:1.1;margin:0}
+@media (min-width:900px){
+  .events__grid{grid-template-columns:.9fr 1.1fr;gap:6rem;align-items:center}
+  .patio img{height:90vh}
+  .patio__text{padding:0 8vw 4rem}
+}
+
 /* Portada en móvil: solo la foto con el nombre, centrada y entera, y el botón de cita */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media (max-width:699px){
